@@ -29,14 +29,22 @@
   // sent, credit received, and every draw at a pump — built from real data on
   // both endpoints rather than a separate "sent only" list that reads as empty
   // for anyone who has only ever received.
-  // Time for today's events, date for older ones — a full "03 Sept 09:21" on
-  // every row squeezed the title into an ellipsis.
-  function stamp(at) {
+  // The WHEN line. "Today, 09:21" reads better than a bare date for the demo,
+  // and the sender's whole point is knowing exactly when it happened.
+  function whenOf(at) {
     if (!at) return '';
     const d = new Date(at);
-    return d.toDateString() === new Date().toDateString() ? timeOf(at) : dateOf(at);
+    const today = new Date();
+    const yesterday = new Date(today.getTime() - 86400000);
+    if (d.toDateString() === today.toDateString()) return `Today, ${timeOf(at)}`;
+    if (d.toDateString() === yesterday.toDateString()) return `Yesterday, ${timeOf(at)}`;
+    return `${dateOf(at)}, ${timeOf(at)}`;
   }
 
+  // Each row answers three things, in this order:
+  //   WHERE  the headline  (the station, or who it went to / came from)
+  //   WHEN   the line under it (full day and time — this is the sender's proof)
+  //   HOW    the right-hand block (amount drawn, and what it left on the voucher)
   function activityRow(item) {
     const tone =
       item.kind === 'spent'
@@ -52,13 +60,13 @@
             <span class="material-symbols-outlined text-[20px] text-on-surface">${tone.icon}</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">${esc(item.title)}</span>
-            <span class="font-body-sm text-body-sm text-secondary truncate mt-0.5">${esc(item.subtitle)}</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">${esc(item.where)}</span>
+            <span class="font-body-sm text-body-sm text-secondary truncate mt-0.5">${esc(whenOf(item.at))}</span>
           </div>
         </div>
         <div class="text-right shrink-0">
           <span class="font-headline-sm text-headline-sm text-on-surface font-extrabold tracking-tight">${tone.sign}${money(item.amount)}</span>
-          <div class="font-body-sm text-body-sm text-secondary">${stamp(item.at)}</div>
+          ${item.how ? `<div class="font-body-sm text-body-sm text-secondary">${esc(item.how)}</div>` : ''}
         </div>
       </div>`;
   }
@@ -69,17 +77,17 @@
     (sent.vouchers || []).forEach((v) => {
       items.push({
         kind: 'sent',
-        title: `Sent to ${v.holder_msisdn}`,
-        subtitle: v.status === 'REDEEMED' ? 'Fully redeemed' : `${money(v.remaining)} still available`,
+        where: `Sent to ${v.holder_msisdn}`,
         amount: v.amount,
-        at: v.created_at || v.redeemed_at,
+        how: v.status === 'REDEEMED' ? 'fully spent' : `${money(v.remaining)} left`,
+        at: v.created_at,
       });
       (v.events || []).forEach((e) => {
         items.push({
           kind: 'spent',
-          title: `Redeemed at ${e.merchant_name}`,
-          subtitle: `From your gift to ${v.holder_msisdn}`,
+          where: e.merchant_name, // the WHERE the sender actually cares about
           amount: e.amount,
+          how: `of ${money(v.amount)}`,
           at: e.redeemed_at,
         });
       });
@@ -88,17 +96,19 @@
     (received.vouchers || []).forEach((v) => {
       items.push({
         kind: 'received',
-        title: `Received from ${v.sender_name || 'FuelUp'}`,
-        subtitle: v.message || 'Fuel credit',
+        where: `From ${v.sender_name || 'FuelUp'}`,
         amount: v.amount,
+        // The right column stays about money; the message shows on the
+        // voucher card above, where it belongs.
+        how: v.remaining !== v.amount ? `${money(v.remaining)} left` : '',
         at: v.created_at,
       });
       (v.events || []).forEach((e) => {
         items.push({
           kind: 'spent',
-          title: `Spent at ${e.merchant_name}`,
-          subtitle: 'Fuel purchase',
+          where: e.merchant_name,
           amount: e.amount,
+          how: `of ${money(v.amount)}`,
           at: e.redeemed_at,
         });
       });
