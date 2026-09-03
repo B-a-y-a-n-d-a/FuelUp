@@ -1,0 +1,21 @@
+# Never ship secrets or local state into the image
+.env
+**/.env
+env.yaml
+node_modules
+**/node_modules
+.git
+.gitignore
+
+# Not needed at runtime
+momo docs/
+prompts/
+postman/
+*.pptx
+*.docx
+*.pdf
+*.md
+!backend/**/*.md
+**/*.bak
+**/code.html.bak
+**/screen.png

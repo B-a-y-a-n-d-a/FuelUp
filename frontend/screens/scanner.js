@@ -8,8 +8,15 @@
   let scanner = null;
   let handled = false;
 
+  // Accepts every shape a code can arrive in: the https QR we now generate,
+  // the original fuelup:// scheme (older printed/screenshotted codes), and a
+  // bare token pasted into the manual field.
   function parseToken(text) {
-    const m = /^fuelup:\/\/redeem\/([0-9a-fA-F]+)$/.exec(String(text || '').trim());
+    const raw = String(text || '').trim();
+    const m =
+      /\/r\/([0-9a-fA-F]{8,})/.exec(raw) ||
+      /^fuelup:\/\/redeem\/([0-9a-fA-F]+)$/.exec(raw) ||
+      /^([0-9a-fA-F]{32})$/.exec(raw);
     return m ? m[1] : null;
   }
 

@@ -9,6 +9,24 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Nobody is signed in yet, so hide everything that implies a session:
+    // the account avatar, the options kebab, the "HOME" crumb and the bottom nav.
+    document.querySelectorAll('nav').forEach((n) => (n.style.display = 'none'));
+    document.querySelectorAll('header button[aria-label="Mini App Options"]').forEach((b) => (b.style.display = 'none'));
+    document.querySelectorAll('header .rounded-full').forEach((el) => {
+      if (el.querySelector('.material-symbols-outlined')) el.style.display = 'none';
+    });
+    document.querySelectorAll('header span').forEach((el) => {
+      if (el.textContent.trim().toUpperCase() === 'HOME') {
+        el.style.display = 'none';
+        const divider = el.previousElementSibling;
+        if (divider && !divider.textContent.trim()) divider.style.display = 'none';
+      }
+    });
+    // Body reserves space for the fixed bottom nav that no longer exists.
+    document.body.style.paddingBottom = '0';
+    document.querySelectorAll('main').forEach((m) => m.classList.remove('pb-24'));
+
     const input = document.getElementById('momo-input');
     const btn = document.getElementById('continue-btn');
     if (!input || !btn) return;

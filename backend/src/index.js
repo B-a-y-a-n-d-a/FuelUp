@@ -18,6 +18,14 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', '..', 'frontend')));
 app.get('/', (req, res) => res.redirect('/fuelup_login/code.html'));
 
+// Voucher QR target. The QR encodes this as a normal https URL so that a phone's
+// built-in camera can open it — a custom fuelup:// scheme silently does nothing
+// on a stock camera app, which makes the code look broken to anyone who tries.
+app.get('/r/:token', (req, res) => {
+  const token = String(req.params.token || '').replace(/[^0-9a-fA-F]/g, '');
+  res.redirect(`/fuelup_charge_outcome_states/code.html?token=${token}`);
+});
+
 app.get('/api/v1/health', async (req, res) => {
   const health = { api: 'ok', database: 'error', momo: { collection: 'error', disbursement: 'error' } };
   try {

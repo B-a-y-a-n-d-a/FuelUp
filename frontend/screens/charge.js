@@ -4,6 +4,12 @@
   const { api, money, ROUTES, toast, requireAuth } = window.FuelUp;
   if (!requireAuth('MERCHANT')) return;
 
+  // ?token= arrives when a stock phone camera opened the QR's https link and
+  // the backend redirected here; otherwise it came from the in-app scanner.
+  const fromUrl = new URLSearchParams(location.search).get('token');
+  if (fromUrl && /^[0-9a-fA-F]{32}$/.test(fromUrl)) {
+    localStorage.setItem('fuelup_scanned_token', fromUrl);
+  }
   const token = localStorage.getItem('fuelup_scanned_token');
   let merchant = null;
   let digits = ''; // amount in cents, as typed

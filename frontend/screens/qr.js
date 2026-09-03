@@ -15,9 +15,12 @@
       return;
     }
     host.innerHTML = '';
-    // This payload string is fixed — the attendant's scanner parses it byte for byte.
+    // Encoded as a real https URL, not a fuelup:// scheme, so BOTH work:
+    //   - the attendant's in-app scanner parses the token straight out of it
+    //   - a phone's stock camera app can simply open it (a custom scheme can't)
+    // The backend's /r/:token route redirects into the charge screen.
     new window.QRCode(host, {
-      text: 'fuelup://redeem/' + token,
+      text: location.origin + '/r/' + token,
       width: 256,
       height: 256,
       colorDark: '#141414',
