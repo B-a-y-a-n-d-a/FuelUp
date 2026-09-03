@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "FuelUp API",
+    "description": "Local FuelUp backend proof loop, matching API_CONTRACT.md and the curl loop in CLAUDE.md. Run folders top to bottom: Health -> Auth -> Vouchers -> Merchant. Each request's test script auto-saves whatever the next request needs into the environment, same pattern as the MoMo collection.\n\nIMPORTANT: we run against MoMo PRODUCTION (mtnsouthafrica), where there are no synthetic test MSISDNs — the generic MTN test numbers (46733123450, 56733123453, ...) are sandbox-only and are rejected here. sender_msisdn is therefore your real number (27630861942), and buying a voucher triggers a real PIN prompt on your phone for real money. Keep test amounts small.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login - Sender (Nomsa)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.environment.set('sender_token', data.token);",
+                  "pm.environment.set('sender_id', data.user.id);",
+                  "pm.test('200 with token', () => pm.expect(data.token).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"msisdn\": \"{{sender_msisdn}}\",\n  \"full_name\": \"Nomsa Dlamini\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login - Recipient (Sipho)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.environment.set('recipient_token', data.token);",
+                  "pm.environment.set('recipient_id', data.user.id);",
+                  "pm.test('200 with token', () => pm.expect(data.token).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"msisdn\": \"{{recipient_msisdn}}\",\n  \"full_name\": \"Sipho Mokoena\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login - Merchant attendant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.environment.set('merchant_token', data.token);",
+                  "pm.test('200 with token', () => pm.expect(data.token).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"msisdn\": \"{{merchant_msisdn}}\",\n  \"full_name\": \"Engen Soweto Attendant\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vouchers",
+      "item": [
+        {
+          "name": "POST /vouchers (buy + gift)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.environment.set('voucher_id', data.voucher_id);",
+                  "pm.test('201 PENDING_PAYMENT', () => pm.expect(data.status).to.eql('PENDING_PAYMENT'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{sender_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"holder_msisdn\": \"{{recipient_msisdn}}\",\n  \"amount\": 500.00,\n  \"message\": \"For your trip home\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/vouchers", "host": ["{{base_url}}"], "path": ["vouchers"] }
+          }
+        },
+        {
+          "name": "GET /vouchers/:id (poll until ACTIVE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test('status is ' + data.status, () => true);",
+                  "console.log('voucher status:', data.status, 'remaining_cents:', data.remaining_cents);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{sender_token}}" }],
+            "url": {
+              "raw": "{{base_url}}/vouchers/{{voucher_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vouchers", "{{voucher_id}}"]
+            }
+          }
+        },
+        {
+          "name": "GET /vouchers/received (as recipient, grabs redemption_token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.vouchers && data.vouchers.length) {",
+                  "  pm.environment.set('redemption_token', data.vouchers[0].redemption_token);",
+                  "  console.log('redemption_token captured:', data.vouchers[0].redemption_token);",
+                  "} else {",
+                  "  console.log('No ACTIVE vouchers yet — voucher still PENDING_PAYMENT? Poll GET /vouchers/:id first.');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{recipient_token}}" }],
+            "url": { "raw": "{{base_url}}/vouchers/received", "host": ["{{base_url}}"], "path": ["vouchers", "received"] }
+          }
+        },
+        {
+          "name": "GET /vouchers/sent (as sender, activity feed)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{sender_token}}" }],
+            "url": { "raw": "{{base_url}}/vouchers/sent", "host": ["{{base_url}}"], "path": ["vouchers", "sent"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merchant",
+      "item": [
+        {
+          "name": "GET /merchant/list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.environment.set('merchant_id', data.merchants[0].id);",
+                  "console.log('merchant_id captured:', data.merchants[0].id, data.merchants[0].name);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{merchant_token}}" }],
+            "url": { "raw": "{{base_url}}/merchant/list", "host": ["{{base_url}}"], "path": ["merchant", "list"] }
+          }
+        },
+        {
+          "name": "POST /merchant/redeem (partial - R200 of R500)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{merchant_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"redemption_token\": \"{{redemption_token}}\",\n  \"merchant_id\": \"{{merchant_id}}\",\n  \"amount\": 200.00\n}"
+            },
+            "url": { "raw": "{{base_url}}/merchant/redeem", "host": ["{{base_url}}"], "path": ["merchant", "redeem"] }
+          }
+        },
+        {
+          "name": "POST /merchant/redeem (remainder - R300, expect REDEEMED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{merchant_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"redemption_token\": \"{{redemption_token}}\",\n  \"merchant_id\": \"{{merchant_id}}\",\n  \"amount\": 300.00\n}"
+            },
+            "url": { "raw": "{{base_url}}/merchant/redeem", "host": ["{{base_url}}"], "path": ["merchant", "redeem"] }
+          }
+        },
+        {
+          "name": "POST /merchant/redeem (again - expect 409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 VOUCHER_ALREADY_REDEEMED', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{merchant_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"redemption_token\": \"{{redemption_token}}\",\n  \"merchant_id\": \"{{merchant_id}}\",\n  \"amount\": 0.01\n}"
+            },
+            "url": { "raw": "{{base_url}}/merchant/redeem", "host": ["{{base_url}}"], "path": ["merchant", "redeem"] }
+          }
+        }
+      ]
+    }
+  ]
+}

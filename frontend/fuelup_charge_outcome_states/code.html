@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "inverse-primary": "#f1c100", "error-container": "#ffdad6", "tertiary": "#006a63", "outline": "#80765f", "primary": "#745b00", "on-tertiary-container": "#00655e", "background": "#fbf8ff", "surface-container": "#eeedf7", "on-error": "#ffffff", "on-secondary-fixed": "#1c1b1b", "primary-container": "#ffcc00", "primary-fixed-dim": "#f1c100", "surface-variant": "#e3e1ec", "secondary-fixed": "#e5e2e1", "secondary-container": "#e2dfde", "on-primary-container": "#6f5700", "on-primary-fixed-variant": "#584400", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#00201d", "surface-container-highest": "#e3e1ec", "inverse-on-surface": "#f1effa", "inverse-surface": "#2f3038", "on-tertiary-fixed-variant": "#00504a", "on-tertiary": "#ffffff", "surface-tint": "#745b00", "on-surface": "#1a1b22", "primary-fixed": "#ffe08b", "surface": "#fbf8ff", "on-primary-fixed": "#241a00", "tertiary-fixed": "#9cf2e8", "on-surface-variant": "#4e4632", "on-error-container": "#93000a", "on-background": "#1a1b22", "on-secondary-container": "#636262", "secondary-fixed-dim": "#c8c6c5", "error": "#ba1a1a", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#80d5cb", "surface-container-low": "#f4f2fd", "surface-dim": "#dad9e3", "on-secondary-fixed-variant": "#474646", "surface-container-high": "#e8e7f1", "tertiary-container": "#8be1d7", "outline-variant": "#d2c5ab", "secondary": "#5f5e5e", "surface-bright": "#fbf8ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-screen": "16px", "space-sm": "12px", "space-xs": "8px", "space-lg": "20px", "space-3xl": "40px", "space-2xl": "32px", "space-md": "16px", "touch-min": "48px", "gutter": "12px", "touch-lg": "56px", "space-xl": "24px", "space-xxs": "4px" }, fontFamily: { "headline-lg": ["inter"], "body-sm": ["inter"], "label-lg": ["inter"], "label-sm": ["inter"], "headline-md": ["inter"], "display-currency-mobile": ["inter"], "label-md": ["inter"], "display-currency": ["inter"], "headline-sm": ["inter"], "body-md": ["inter"], "fuel-code": ["inter"], "body-lg": ["inter"] }, fontSize: { "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-currency-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }], "display-currency": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "fuel-code": ["24px", { "lineHeight": "32px", "letterSpacing": "0.15em", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface flex flex-col antialiased selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-screen flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Go back" class="w-touch-min h-touch-min flex items-center justify-center -ml-space-xs text-on-surface hover:text-on-surface-variant transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="FuelUp Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VxSnw_wrXwU-8fU3r9gr7ixkqwSKol3nlOaNJDskyCSZ77P0_DV8SGQkE2xJpYNN3YszGafskMcg_85MK6tqwoyZlw0PkZWcAfScA8MxdZrb8vAN-l01_77B6U5gcLhnArpSdKhOxnYW3-_a4P0uHKhTCQs_FZw5C87PhEScQNu4tYOIOk2fkZrdCO9PR-7CC0Es5UIcOaanGlFGmKqOxfwgXvHqLgwyLApzhdf990AJ4fMOoZYxPxTi8"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-space-xxs">Forecourt Payment Detail</h1></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="More options" class="w-touch-min h-touch-min flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[22px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full relative">
+<!-- Dimmed Scanner Viewport (Mock Background Underneath) -->
+<div class="relative w-full h-44 overflow-hidden bg-inverse-surface flex items-center justify-center select-none">
+<div class="absolute inset-0 bg-cover bg-center opacity-30" data-alt="Dimmed camera viewfinder view of a modern sunny Engen fuel station forecourt in South Africa, pump nozzle handle, and concrete surface blurred through safety glass." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCkL6G6RTTVrbHhSa8Pi2LGOpB56dg2lg2W4q2lsPZo9BGUhgIpAxQ2H2tUSJ27zU_9vFUwHT1r1aqFoGxc8TraYwtLhLAprMafNS_M5YuSNzDZxhdIZAs1j5Lmir7XZp_4dBxAGW3-UKz3FqPgvH80rY1K-agSuvvw_v3pilkjSJXqhxdllOYM3H7B1Q1_8MOSIKIKqP_IR811Xc-h_zaHIqk1P_UTczeIvr-faqvYBE_xkuPmQQIR')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-inverse-surface/90 via-inverse-surface/75 to-inverse-surface/95"></div>
+<!-- Scanner reticle simulation -->
+<div class="relative z-10 flex flex-col items-center gap-space-xs">
+<div class="w-36 h-28 rounded-xl bg-surface-container-lowest/10 backdrop-blur-sm flex items-center justify-center shadow-md relative overflow-hidden">
+<span class="material-symbols-outlined text-surface-bright/70 text-[36px]">qr_code_scanner</span>
+<div class="absolute top-0 left-0 w-full h-0.5 bg-primary-container animate-pulse"></div>
+</div>
+<div class="flex items-center gap-space-xxs text-surface-bright/80 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">sensors</span>
+<span>Scanning live QR...</span>
+</div>
+</div>
+</div>
+<!-- Interactive Outcome Switcher for Attendant Testing / Demonstration -->
+<div class="px-margin-screen -mt-4 z-20 w-full max-w-[540px] mx-auto">
+<div class="bg-surface-container-lowest shadow-md rounded-xl p-space-xxs flex items-center justify-between gap-1 overflow-x-auto">
+<button class="tab-btn flex-1 py-2 px-space-xs rounded-lg text-center font-label-md text-label-md bg-primary-container text-on-surface transition-all shadow-sm" id="tab-charge" onclick="switchState('charge')">
+        Input
+      </button>
+<button class="tab-btn flex-1 py-2 px-space-xs rounded-lg text-center font-label-md text-label-md bg-transparent text-on-surface-variant hover:bg-surface-container transition-all" id="tab-successA" onclick="switchState('successA')">
+        Success (Bal)
+      </button>
+<button class="tab-btn flex-1 py-2 px-space-xs rounded-lg text-center font-label-md text-label-md bg-transparent text-on-surface-variant hover:bg-surface-container transition-all" id="tab-successB" onclick="switchState('successB')">
+        Depleted
+      </button>
+<button class="tab-btn flex-1 py-2 px-space-xs rounded-lg text-center font-label-md text-label-md bg-transparent text-on-surface-variant hover:bg-surface-container transition-all" id="tab-errorC" onclick="switchState('errorC')">
+        Over Limit
+      </button>
+</div>
+</div>
+<!-- Main Bottom Sheet Container -->
+<div class="w-full max-w-[540px] mx-auto pt-space-xs pb-space-2xl px-margin-screen flex flex-col">
+<!-- Drag Handle Indicator -->
+<div class="w-full flex justify-center py-space-xs">
+<div class="w-12 h-1.5 rounded-full bg-surface-variant"></div>
+</div>
+<!-- STATE 1: Primary Charge Input View -->
+<div class="state-panel flex flex-col gap-space-md" id="view-charge">
+<!-- Top Scanned Code Pill -->
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-tertiary text-on-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Code scanned · …16acf</span>
+</div>
+<div class="inline-flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-space-sm py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">local_gas_station</span>
+<span>Engen Soweto</span>
+</div>
+</div>
+<!-- Loud Amount Display Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md flex flex-col items-center justify-center text-center shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant mb-space-xxs uppercase tracking-wider">Amount to charge</span>
+<div class="flex items-baseline justify-center font-display-currency-mobile text-display-currency-mobile text-on-surface font-headline-lg tracking-tight">
+<span class="text-on-surface-variant text-[26px] mr-1">R</span>
+<span class="tabular-nums" id="charge-display">200.00</span>
+</div>
+<div class="mt-space-xs flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-low text-tertiary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+<span>Voucher balance: R500.00</span>
+</div>
+</div>
+<!-- Tactical High-Glare Numeric Keypad -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+<div class="grid grid-cols-3 gap-space-xs">
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('1')">1</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('2')">2</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('3')">3</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('4')">4</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('5')">5</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('6')">6</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('7')">7</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('8')">8</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('9')">9</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('.')">.</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="appendNum('0')">0</button>
+<button class="h-touch-min rounded-xl bg-surface-container hover:bg-surface-variant active:bg-secondary-fixed text-on-surface flex items-center justify-center transition-colors" onclick="deleteNum()">
+<span class="material-symbols-outlined text-[24px]">backspace</span>
+</button>
+</div>
+</div>
+<!-- Bottom Sticky Thumb Action -->
+<button class="w-full h-touch-lg rounded-2xl bg-primary-container text-on-surface font-label-lg text-label-lg shadow-md flex items-center justify-center gap-space-xs active:bg-primary-fixed-dim transition-colors" id="charge-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span id="cta-button-text">Charge R200.00</span>
+</button>
+</div>
+<!-- STATE 2: Outcome State A (Success, balance remains) -->
+<div class="state-panel hidden flex-col gap-space-md" id="view-successA">
+<div class="bg-surface-container-lowest rounded-2xl p-space-xl flex flex-col items-center text-center shadow-md">
+<div class="w-16 h-16 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface mb-space-xxs">Payment received</span>
+<span class="font-display-currency-mobile text-display-currency-mobile text-on-surface mb-space-md tabular-nums" id="successA-amount">R0.00</span>
+<!-- Forecourt Info Chip Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs text-left">
+<span class="material-symbols-outlined text-primary text-[22px]">local_gas_station</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Engen Soweto</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pump 04 · Attendant Slip #4902</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded">14:05</span>
+</div>
+<!-- Remaining Balance Banner -->
+<div class="w-full bg-tertiary/10 rounded-xl p-space-sm flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Remaining on voucher</span>
+<span class="font-label-lg text-label-lg text-tertiary font-bold tabular-nums" id="successA-remaining">R0.00</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-touch-lg rounded-2xl bg-primary-container text-on-surface font-label-lg text-label-lg shadow-md flex items-center justify-center gap-space-xs active:bg-primary-fixed-dim transition-colors" onclick="switchState('charge')">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+<span>Scan next</span>
+</button>
+</div>
+<!-- STATE 3: Outcome State B (Success, voucher fully spent) -->
+<div class="state-panel hidden flex-col gap-space-md" id="view-successB">
+<div class="bg-surface-container-lowest rounded-2xl p-space-xl flex flex-col items-center text-center shadow-md">
+<div class="w-16 h-16 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface mb-space-xxs">Payment received</span>
+<span class="font-display-currency-mobile text-display-currency-mobile text-on-surface mb-space-md tabular-nums" id="successB-amount">R0.00</span>
+<!-- Fuel Station Sub-details -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs text-left">
+<span class="material-symbols-outlined text-primary text-[22px]">ev_station</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Engen Soweto</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pump 04 · Voucher closed</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded">14:07</span>
+</div>
+<!-- Fully Redeemed Restraint Pill -->
+<div class="w-full py-space-sm px-space-md rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center gap-space-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">VOUCHER FULLY REDEEMED</span>
+</div>
+</div>
+<!-- Scan Next Primary Action -->
+<button class="w-full h-touch-lg rounded-2xl bg-primary-container text-on-surface font-label-lg text-label-lg shadow-md flex items-center justify-center gap-space-xs active:bg-primary-fixed-dim transition-colors" onclick="switchState('charge')">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+<span>Scan next</span>
+</button>
+</div>
+<!-- STATE 4: Outcome State C (Amount too high) -->
+<div class="state-panel hidden flex-col gap-space-md" id="view-errorC">
+<!-- Error Banner Alert -->
+<div class="bg-error-container text-on-error-container rounded-2xl p-space-md flex items-start gap-space-sm shadow-sm">
+<div class="w-10 h-10 rounded-full bg-error text-on-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-error-container">Not enough balance</span>
+<p class="font-body-md text-body-md text-on-error-container mt-0.5">
+            This voucher only has <span class="font-bold underline decoration-2" id="errorC-remaining">R0.00</span> available.
+          </p>
+</div>
+</div>
+<!-- Quick Correction Input Display -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md flex flex-col items-center justify-center text-center shadow-sm">
+<span class="font-label-md text-label-md text-error font-bold uppercase tracking-wider mb-space-xxs">Exceeds limit by R150.00</span>
+<div class="flex items-baseline justify-center font-display-currency-mobile text-display-currency-mobile text-error font-headline-lg tabular-nums tracking-tight">
+<span class="text-error/80 text-[26px] mr-1">R</span>
+<span>450.00</span>
+</div>
+<div class="mt-space-xs flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span id="errorC-max">Max permissible: R0.00</span>
+</div>
+</div>
+<!-- Keypad Available For Immediate Adjustment -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+<div class="grid grid-cols-3 gap-space-xs">
+<button class="h-10 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-label-md text-label-md col-span-3 text-tertiary font-bold transition-colors" id="errorC-setmax" type="button">
+            Set to Maximum (R300.00)
+          </button>
+<button class="h-10 rounded-lg bg-surface-container text-on-surface font-headline-sm text-headline-sm flex items-center justify-center" onclick="appendNum('1')">1</button>
+<button class="h-10 rounded-lg bg-surface-container text-on-surface font-headline-sm text-headline-sm flex items-center justify-center" onclick="appendNum('2')">2</button>
+<button class="h-10 rounded-lg bg-surface-container text-on-surface font-headline-sm text-headline-sm flex items-center justify-center" onclick="appendNum('3')">3</button>
+</div>
+</div>
+<!-- Dual Tactical CTA Buttons -->
+<div class="flex flex-col gap-space-xs">
+<button class="w-full h-touch-lg rounded-2xl bg-primary-container text-on-surface font-label-lg text-label-lg shadow-md flex items-center justify-center gap-space-xs active:bg-primary-fixed-dim transition-colors" onclick="switchState('charge')">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+<span>Change amount</span>
+</button>
+<button class="w-full h-touch-min rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors flex items-center justify-center" onclick="switchState('charge')">
+<span>Scan next</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let currentRawAmount = "200.00";
+
+  function switchState(stateName) {
+    // Hide all view panels
+    const views = ['charge', 'successA', 'successB', 'errorC'];
+    views.forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) el.classList.add('hidden');
+      const tab = document.getElementById('tab-' + v);
+      if (tab) {
+        tab.classList.remove('bg-primary-container', 'text-on-surface', 'shadow-sm');
+        tab.classList.add('bg-transparent', 'text-on-surface-variant');
+      }
+    });
+
+    // Show chosen panel
+    const targetView = document.getElementById('view-' + stateName);
+    if (targetView) targetView.classList.remove('hidden');
+
+    const targetTab = document.getElementById('tab-' + stateName);
+    if (targetTab) {
+      targetTab.classList.remove('bg-transparent', 'text-on-surface-variant');
+      targetTab.classList.add('bg-primary-container', 'text-on-surface', 'shadow-sm');
+    }
+  }
+
+  function appendNum(char) {
+    if (currentRawAmount === "0" || currentRawAmount === "0.00" || currentRawAmount === "200.00") {
+      currentRawAmount = char;
+    } else {
+      if (char === '.' && currentRawAmount.includes('.')) return;
+      if (currentRawAmount.length < 7) {
+        currentRawAmount += char;
+      }
+    }
+    updateDisplays();
+  }
+
+  function deleteNum() {
+    if (currentRawAmount.length > 1) {
+      currentRawAmount = currentRawAmount.slice(0, -1);
+    } else {
+      currentRawAmount = "0";
+    }
+    updateDisplays();
+  }
+
+  function setFastAmount(amt) {
+    currentRawAmount = amt;
+    updateDisplays();
+    switchState('charge');
+  }
+
+  function updateDisplays() {
+    const display = document.getElementById('charge-display');
+    const cta = document.getElementById('cta-button-text');
+    if (display) display.textContent = currentRawAmount;
+    if (cta) cta.textContent = "Charge R" + currentRawAmount;
+  }
+</script></main><script src="/app.js"></script><script src="/screens/charge.js"></script></body></html>

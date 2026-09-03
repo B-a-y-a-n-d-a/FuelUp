@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "inverse-primary": "#f1c100", "error-container": "#ffdad6", "tertiary": "#006a63", "outline": "#80765f", "primary": "#745b00", "on-tertiary-container": "#00655e", "background": "#fbf8ff", "surface-container": "#eeedf7", "on-error": "#ffffff", "on-secondary-fixed": "#1c1b1b", "primary-container": "#ffcc00", "primary-fixed-dim": "#f1c100", "surface-variant": "#e3e1ec", "secondary-fixed": "#e5e2e1", "secondary-container": "#e2dfde", "on-primary-container": "#6f5700", "on-primary-fixed-variant": "#584400", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#00201d", "surface-container-highest": "#e3e1ec", "inverse-on-surface": "#f1effa", "inverse-surface": "#2f3038", "on-tertiary-fixed-variant": "#00504a", "on-tertiary": "#ffffff", "surface-tint": "#745b00", "on-surface": "#1a1b22", "primary-fixed": "#ffe08b", "surface": "#fbf8ff", "on-primary-fixed": "#241a00", "tertiary-fixed": "#9cf2e8", "on-surface-variant": "#4e4632", "on-error-container": "#93000a", "on-background": "#1a1b22", "on-secondary-container": "#636262", "secondary-fixed-dim": "#c8c6c5", "error": "#ba1a1a", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#80d5cb", "surface-container-low": "#f4f2fd", "surface-dim": "#dad9e3", "on-secondary-fixed-variant": "#474646", "surface-container-high": "#e8e7f1", "tertiary-container": "#8be1d7", "outline-variant": "#d2c5ab", "secondary": "#5f5e5e", "surface-bright": "#fbf8ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-screen": "16px", "space-sm": "12px", "space-xs": "8px", "space-lg": "20px", "space-3xl": "40px", "space-2xl": "32px", "space-md": "16px", "touch-min": "48px", "gutter": "12px", "touch-lg": "56px", "space-xl": "24px", "space-xxs": "4px" }, fontFamily: { "headline-lg": ["inter"], "body-sm": ["inter"], "label-lg": ["inter"], "label-sm": ["inter"], "headline-md": ["inter"], "display-currency-mobile": ["inter"], "label-md": ["inter"], "display-currency": ["inter"], "headline-sm": ["inter"], "body-md": ["inter"], "fuel-code": ["inter"], "body-lg": ["inter"] }, fontSize: { "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-currency-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }], "display-currency": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "fuel-code": ["24px", { "lineHeight": "32px", "letterSpacing": "0.15em", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface flex flex-col antialiased selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-screen flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Go back" class="w-touch-min h-touch-min flex items-center justify-center -ml-space-xs text-on-surface hover:text-on-surface-variant transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="FuelUp Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VxSnw_wrXwU-8fU3r9gr7ixkqwSKol3nlOaNJDskyCSZ77P0_DV8SGQkE2xJpYNN3YszGafskMcg_85MK6tqwoyZlw0PkZWcAfScA8MxdZrb8vAN-l01_77B6U5gcLhnArpSdKhOxnYW3-_a4P0uHKhTCQs_FZw5C87PhEScQNu4tYOIOk2fkZrdCO9PR-7CC0Es5UIcOaanGlFGmKqOxfwgXvHqLgwyLApzhdf990AJ4fMOoZYxPxTi8"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-space-xxs">Forecourt Payment Detail</h1></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="More options" class="w-touch-min h-touch-min flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[22px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full relative select-none">
+<!-- Status & Attendant Top Bar Bar -->
+<div class="w-full bg-inverse-surface px-margin-screen py-space-sm flex items-center justify-between z-20 shadow-md">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-on-surface text-[20px]" style="font-variation-settings: 'FILL' 1;">local_gas_station</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xxs">
+<span class="font-headline-sm text-headline-sm text-surface-container-lowest font-bold truncate">Engen Soweto</span>
+<span class="inline-flex w-2 h-2 rounded-full bg-tertiary animate-pulse shrink-0"></span>
+</div>
+<div class="flex items-center gap-space-xxs">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">Attendant</span>
+<span class="text-secondary-fixed-dim font-label-sm text-[8px]">•</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim font-semibold">Lane #04</span>
+</div>
+</div>
+</div>
+<!-- Quick Tools: Flashlight & Station ID Tag -->
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="px-space-xs py-1 rounded-lg bg-inverse-on-surface/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[14px]">pin</span>
+<span class="font-label-sm text-label-sm text-surface-container-lowest font-bold tracking-wider">#8821</span>
+</div>
+<button aria-label="Toggle flashlight" class="w-touch-min h-touch-min rounded-full bg-inverse-on-surface/10 hover:bg-inverse-on-surface/20 active:scale-95 transition-all flex items-center justify-center text-surface-container-lowest focus:outline-none" id="torch-toggle" type="button">
+<span class="material-symbols-outlined text-[22px]" id="torch-icon">flashlight_off</span>
+</button>
+</div>
+</div>
+<!-- Camera Viewfinder Viewport -->
+<div class="relative w-full overflow-hidden bg-inverse-surface flex flex-col items-center justify-between" style="height: calc(100vh - 128px); min-height: 520px;">
+<!-- Realistic Camera Stream Backdrop (Forecourt Simulation) -->
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center scale-105 filter brightness-75 contrast-125" data-alt="First-person attendant point-of-view perspective standing at an Engen gas station pump lane during sunset with soft bokeh lights of vehicle windshields, reflective asphalt, high-contrast ambient neon yellow and teal petrol dispenser reflections, professional cinematic capture with slight motion-blur suitable for viewfinder simulation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9xPRibgk-uRaYK5Lvqo7gWSbnU7Ug-2-OjT1ccAjFtNvhoOwsOBkMLIX5myJ-gS4SC5tWyMBd1b0Hn4wehgTS7JyizxHQ2pEIKi56E_8yqoC5-iLUInXgSQq6Y90L8uUR3Kgqyomdpj6TBKsXmnJ8xD3C3PqstMh6hvlv92BLyQIQAu4uV2ye_Z5B6BkAinU0T2lRoYF7JGdATFRKnQxoQhJ3JQ-RUxBqvrjapiBTH-3CPTZaJGzJ')"></div>
+<!-- Forecourt ambient dynamic camera noise/grid layer -->
+<div class="absolute inset-0 bg-gradient-to-b from-inverse-surface/80 via-transparent to-inverse-surface/90 backdrop-blur-[2px]"></div>
+<div class="absolute inset-0 bg-primary-container/20 mix-blend-screen opacity-0 transition-opacity duration-300 pointer-events-none" id="torch-beam"></div>
+</div>
+<!-- Top Overlay Hints & Attendant Shift Health -->
+<div class="relative z-10 w-full px-margin-screen pt-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs bg-inverse-surface/80 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-primary-container text-[16px] animate-spin" style="animation-duration: 3s;">sync</span>
+<span class="font-label-sm text-label-sm text-surface-container-lowest tracking-wide">AUTO SCANNER ACTIVE</span>
+</div>
+<div class="flex items-center gap-1.5 bg-inverse-surface/80 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed font-bold tracking-wider">OFFLINE SYNC READY</span>
+</div>
+</div>
+<!-- Center Reticle Focus Frame -->
+<div class="relative z-10 flex flex-col items-center justify-center w-full my-auto px-space-md">
+<div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+<!-- Blurred Outer Mask Ring Effect -->
+<div class="absolute -inset-6 rounded-3xl bg-inverse-surface/40 backdrop-blur-md -z-10 shadow-2xl"></div>
+<!-- MTN Yellow High-Visibility Corner Reticle Brackets -->
+<!-- Top Left -->
+<div class="absolute top-0 left-0 w-10 h-10 border-t-[5px] border-l-[5px] border-primary-container rounded-tl-2xl shadow-[0_0_12px_rgba(255,204,0,0.6)]"></div>
+<!-- Top Right -->
+<div class="absolute top-0 right-0 w-10 h-10 border-t-[5px] border-r-[5px] border-primary-container rounded-tr-2xl shadow-[0_0_12px_rgba(255,204,0,0.6)]"></div>
+<!-- Bottom Left -->
+<div class="absolute bottom-0 left-0 w-10 h-10 border-b-[5px] border-l-[5px] border-primary-container rounded-bl-2xl shadow-[0_0_12px_rgba(255,204,0,0.6)]"></div>
+<!-- Bottom Right -->
+<div class="absolute bottom-0 right-0 w-10 h-10 border-b-[5px] border-r-[5px] border-primary-container rounded-br-2xl shadow-[0_0_12px_rgba(255,204,0,0.6)]"></div>
+<!-- Center Aim Watermark Crosshair -->
+<div class="w-12 h-12 flex items-center justify-center opacity-30 text-surface-container-lowest pointer-events-none">
+<span class="material-symbols-outlined text-[32px]">filter_center_focus</span>
+</div>
+<!-- Pulsing Horizontal Laser Scan Bar -->
+<div class="absolute left-2 right-2 h-1 bg-gradient-to-r from-transparent via-primary-container to-transparent shadow-[0_0_16px_#ffcc00] rounded-full pointer-events-none" id="scan-laser" style="top: 15%; animation: scanBounce 2.4s ease-in-out infinite alternate;"></div>
+<!-- Subtle Fuel-Only Attendant Safeguard Watermark Inside Reticle -->
+<div class="absolute bottom-3 px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm uppercase tracking-wider font-bold shadow-sm">
+          Fuel Only Reticle
+        </div>
+</div>
+<!-- Instruction Label with Soft Translucent Pill -->
+<div class="mt-space-lg flex flex-col items-center text-center max-w-xs">
+<p class="font-headline-sm text-headline-sm text-surface-container-lowest font-bold drop-shadow-md">
+          Scan the customer's FuelUp code
+        </p>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim mt-1 drop-shadow">
+          Align pump QR or digital barcode within yellow frame
+        </p>
+</div>
+<!-- Quick Recent Scan Micro-Toast (Attendant Feedback) -->
+<div class="mt-space-md flex items-center gap-space-xs bg-inverse-surface/90 px-space-md py-1.5 rounded-full shadow-lg border border-surface-variant/20">
+<span class="material-symbols-outlined text-tertiary-fixed text-[16px]">verified</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface">Last: Toyota Fortuner - R450.00 Approved</span>
+</div>
+</div>
+<!-- Bottom Sticky Interactive Forecourt Dock -->
+<div class="relative z-10 w-full px-margin-screen pb-space-xl pt-space-md flex flex-col items-center gap-space-sm bg-gradient-to-t from-inverse-surface via-inverse-surface/95 to-transparent">
+<!-- Fallback Action: Manual Fuel PIN / Code Button -->
+<button class="w-full h-touch-lg rounded-2xl bg-transparent hover:bg-surface-container-lowest/10 active:scale-[0.99] border-2 border-surface-container-lowest text-surface-container-lowest font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs transition-all shadow-md focus:outline-none" id="manual-code-trigger" type="button">
+<span class="material-symbols-outlined text-[22px]">keyboard</span>
+<span>Enter code manually</span>
+</button>
+<!-- Attendant Shift Mini Counter -->
+<div class="flex items-center justify-between w-full px-space-xs text-secondary-fixed-dim font-label-sm text-label-sm">
+<span>Attendant ID: AT-4992</span>
+<span class="flex items-center gap-1 font-semibold text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+          28 scans today
+        </span>
+</div>
+</div>
+</div>
+<!-- Manual Entry Bottom Sheet / Modal (Integrated Utility) -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end bg-inverse-surface/75 backdrop-blur-sm transition-opacity duration-200 pointer-events-none opacity-0" id="manual-modal">
+<div class="w-full bg-surface-container-lowest rounded-t-3xl p-margin-screen flex flex-col shadow-2xl transition-transform duration-300 translate-y-full max-w-lg mx-auto" id="modal-card">
+<!-- Drawer Handle -->
+<div class="w-12 h-1.5 bg-surface-variant rounded-full mx-auto mb-space-md"></div>
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Enter FuelUp Code</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ask the driver for their 6-digit numeric voucher</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" id="close-modal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Code Presentation Slots -->
+<div class="flex items-center justify-between gap-space-xs my-space-md">
+<div class="w-12 h-16 rounded-xl bg-surface-container flex items-center justify-center font-fuel-code text-fuel-code text-on-surface font-bold text-center">7</div>
+<div class="w-12 h-16 rounded-xl bg-surface-container flex items-center justify-center font-fuel-code text-fuel-code text-on-surface font-bold text-center">4</div>
+<div class="w-12 h-16 rounded-xl bg-surface-container flex items-center justify-center font-fuel-code text-fuel-code text-on-surface font-bold text-center">2</div>
+<div class="w-12 h-16 rounded-xl bg-surface-container flex items-center justify-center font-fuel-code text-fuel-code text-on-surface font-bold text-center">9</div>
+<div class="w-12 h-16 rounded-xl bg-surface-container-high border border-primary flex items-center justify-center font-fuel-code text-fuel-code text-primary font-bold text-center animate-pulse">|</div>
+<div class="w-12 h-16 rounded-xl bg-surface-container flex items-center justify-center font-fuel-code text-fuel-code text-on-surface-variant/40 font-bold text-center">•</div>
+</div>
+<!-- Numeric Keypad Grid for Fast Attendant Forecourt Entry -->
+<div class="grid grid-cols-3 gap-space-xs mt-space-sm mb-space-md">
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">1</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">2</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">3</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">4</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">5</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">6</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">7</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">8</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">9</button>
+<button class="h-14 rounded-xl bg-surface-container font-label-lg text-label-lg text-error font-bold active:bg-error-container transition-colors flex items-center justify-center" type="button">CLR</button>
+<button class="h-14 rounded-xl bg-surface-container font-headline-sm text-headline-sm font-bold text-on-surface active:bg-primary-container transition-colors" type="button">0</button>
+<button class="h-14 rounded-xl bg-surface-container font-label-lg text-label-lg text-on-surface active:bg-surface-variant transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[24px]">backspace</span>
+</button>
+</div>
+<!-- Validate Manual Code Action -->
+<button class="w-full h-touch-lg rounded-2xl bg-primary-container text-on-surface font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-md active:bg-primary-fixed-dim transition-colors" id="confirm-code-btn" type="button">
+<span>Verify &amp; Pump Fuel</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Dynamic Scan Line Keyframes
+    if (!document.getElementById('scan-laser-keyframes')) {
+      const style = document.createElement('style');
+      style.id = 'scan-laser-keyframes';
+      style.textContent = `
+        @keyframes scanBounce {
+          0% { top: 12%; opacity: 0.85; }
+          50% { opacity: 1; filter: drop-shadow(0 0 10px #ffcc00); }
+          100% { top: 88%; opacity: 0.85; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Torch / Flashlight Toggle Simulation
+    const torchBtn = document.getElementById('torch-toggle');
+    const torchIcon = document.getElementById('torch-icon');
+    const torchBeam = document.getElementById('torch-beam');
+    let isTorchOn = false;
+
+    if (torchBtn) {
+      torchBtn.addEventListener('click', function() {
+        isTorchOn = !isTorchOn;
+        if (isTorchOn) {
+          torchIcon.textContent = 'flashlight_on';
+          torchIcon.classList.add('text-primary-container');
+          torchBeam.classList.remove('opacity-0');
+          torchBeam.classList.add('opacity-100');
+        } else {
+          torchIcon.textContent = 'flashlight_off';
+          torchIcon.classList.remove('text-primary-container');
+          torchBeam.classList.remove('opacity-100');
+          torchBeam.classList.add('opacity-0');
+        }
+      });
+    }
+
+    // Manual Code Modal Interactions
+    const manualBtn = document.getElementById('manual-code-trigger');
+    const modal = document.getElementById('manual-modal');
+    const modalCard = document.getElementById('modal-card');
+    const closeBtn = document.getElementById('close-modal');
+    const confirmBtn = document.getElementById('confirm-code-btn');
+
+    function openModal() {
+      modal.classList.remove('pointer-events-none', 'opacity-0');
+      modal.classList.add('pointer-events-auto', 'opacity-100');
+      modalCard.classList.remove('translate-y-full');
+      modalCard.classList.add('translate-y-0');
+    }
+
+    function closeModal() {
+      modalCard.classList.remove('translate-y-0');
+      modalCard.classList.add('translate-y-full');
+      setTimeout(() => {
+        modal.classList.remove('pointer-events-auto', 'opacity-100');
+        modal.classList.add('pointer-events-none', 'opacity-0');
+      }, 200);
+    }
+
+    if (manualBtn) manualBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function() {
+        confirmBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span> Verifying Voucher...';
+        setTimeout(() => {
+          closeModal();
+          confirmBtn.innerHTML = '<span>Verify &amp; Pump Fuel</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span>';
+        }, 1000);
+      });
+    }
+  })();
+</script></main></body></html>

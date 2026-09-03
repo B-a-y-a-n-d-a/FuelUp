@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "inverse-primary": "#f1c100", "error-container": "#ffdad6", "tertiary": "#006a63", "outline": "#80765f", "primary": "#745b00", "on-tertiary-container": "#00655e", "background": "#fbf8ff", "surface-container": "#eeedf7", "on-error": "#ffffff", "on-secondary-fixed": "#1c1b1b", "primary-container": "#ffcc00", "primary-fixed-dim": "#f1c100", "surface-variant": "#e3e1ec", "secondary-fixed": "#e5e2e1", "secondary-container": "#e2dfde", "on-primary-container": "#6f5700", "on-primary-fixed-variant": "#584400", "surface-container-lowest": "#ffffff", "on-tertiary-fixed": "#00201d", "surface-container-highest": "#e3e1ec", "inverse-on-surface": "#f1effa", "inverse-surface": "#2f3038", "on-tertiary-fixed-variant": "#00504a", "on-tertiary": "#ffffff", "surface-tint": "#745b00", "on-surface": "#1a1b22", "primary-fixed": "#ffe08b", "surface": "#fbf8ff", "on-primary-fixed": "#241a00", "tertiary-fixed": "#9cf2e8", "on-surface-variant": "#4e4632", "on-error-container": "#93000a", "on-background": "#1a1b22", "on-secondary-container": "#636262", "secondary-fixed-dim": "#c8c6c5", "error": "#ba1a1a", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#80d5cb", "surface-container-low": "#f4f2fd", "surface-dim": "#dad9e3", "on-secondary-fixed-variant": "#474646", "surface-container-high": "#e8e7f1", "tertiary-container": "#8be1d7", "outline-variant": "#d2c5ab", "secondary": "#5f5e5e", "surface-bright": "#fbf8ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-screen": "16px", "space-sm": "12px", "space-xs": "8px", "space-lg": "20px", "space-3xl": "40px", "space-2xl": "32px", "space-md": "16px", "touch-min": "48px", "gutter": "12px", "touch-lg": "56px", "space-xl": "24px", "space-xxs": "4px" }, fontFamily: { "headline-lg": ["inter"], "body-sm": ["inter"], "label-lg": ["inter"], "label-sm": ["inter"], "headline-md": ["inter"], "display-currency-mobile": ["inter"], "label-md": ["inter"], "display-currency": ["inter"], "headline-sm": ["inter"], "body-md": ["inter"], "fuel-code": ["inter"], "body-lg": ["inter"] }, fontSize: { "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-currency-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }], "display-currency": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "fuel-code": ["24px", { "lineHeight": "32px", "letterSpacing": "0.15em", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface flex flex-col antialiased selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-screen flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Close Mini App" class="w-touch-min h-touch-min flex items-center justify-center -ml-space-xs text-on-surface hover:text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button><div class="flex items-center gap-space-xs min-w-0"><img alt="FuelUp Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VxSnw_wrXwU-8fU3r9gr7ixkqwSKol3nlOaNJDskyCSZ77P0_DV8SGQkE2xJpYNN3YszGafskMcg_85MK6tqwoyZlw0PkZWcAfScA8MxdZrb8vAN-l01_77B6U5gcLhnArpSdKhOxnYW3-_a4P0uHKhTCQs_FZw5C87PhEScQNu4tYOIOk2fkZrdCO9PR-7CC0Es5UIcOaanGlFGmKqOxfwgXvHqLgwyLApzhdf990AJ4fMOoZYxPxTi8"/><span class="font-label-lg text-label-lg tracking-tight text-on-surface truncate">FuelUp</span></div><div class="h-4 w-[1px] bg-outline-variant/40 shrink-0 mx-space-xxs"></div><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant truncate">Home</span></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Mini App Options" class="w-touch-min h-touch-min flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[22px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full relative">
+<!-- Background Home Screen Context (Slightly Dimmed & Blurred Base Layer) -->
+<div class="w-full px-margin-screen space-y-space-md opacity-40 select-none pointer-events-none filter blur-[2px]">
+<!-- Balance Card Phantom -->
+<div class="w-full bg-primary-container text-on-primary-fixed rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary-fixed-variant">Dedicated Fuel Balance</span>
+<span class="material-symbols-outlined text-[20px] text-on-primary-fixed">local_gas_station</span>
+</div>
+<div class="font-display-currency text-display-currency mt-space-xs text-on-primary-fixed">R1,420.00</div>
+<div class="flex items-center gap-space-xxs mt-space-xs text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm">MoMo Primary: R3,850.50</span>
+</div>
+</div>
+<!-- Quick Actions Shelf -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-[20px]">qr_code_2</span>
+</div>
+<span class="font-label-lg text-label-lg">Pay Attendant</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-[20px]">send</span>
+</div>
+<span class="font-label-lg text-label-lg">Send Fuel</span>
+</div>
+</div>
+<!-- Station Vicinity Mock (decorative) --><div hidden>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm space-y-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Forecourt Near You</span>
+<div class="font-headline-sm text-headline-sm">Engen Sandton Central</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">0.4 km away • 93/95 Unleaded, Diesel 50ppm</p>
+</div></div>
+</div>
+<!-- Interactive Backdrop Overlay Scrim -->
+<div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-[4px] z-30 transition-opacity"></div>
+<!-- Sheet Container & States Viewport Slider -->
+<div class="fixed inset-x-0 bottom-0 z-40 max-w-[540px] mx-auto flex flex-col justify-end">
+<!-- State Switcher Pill for Demo Preview -->
+<div class="flex justify-center mb-space-xs">
+<div class="bg-inverse-surface text-inverse-on-surface px-space-sm py-1 rounded-full shadow-lg flex items-center gap-space-xs">
+<button class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-primary-container text-on-primary-fixed transition-colors" id="tab-draft" onclick="switchState('draft')">Input Form</button>
+<button class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full text-inverse-on-surface hover:bg-inverse-on-surface/10 transition-colors" id="tab-waiting" onclick="switchState('waiting')">Waiting State</button>
+</div>
+</div>
+<!-- The Master Rounded Bottom Sheet -->
+<div class="w-full bg-surface-container-lowest rounded-t-[28px] shadow-[0_-8px_32px_rgba(20,20,20,0.16)] flex flex-col overflow-hidden max-h-[88vh]">
+<!-- Drag Handle Pill -->
+<div class="w-full flex justify-center pt-space-sm pb-space-xxs">
+<div class="w-12 h-1.5 rounded-full bg-secondary-container"></div>
+</div>
+<!-- State 1: Send Fuel Input Draft Sheet -->
+<div class="flex flex-col px-margin-screen pb-space-xl pt-space-xs overflow-y-auto" id="state-draft">
+<!-- Header -->
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Send fuel</h2>
+<span class="bg-tertiary text-on-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded-full uppercase tracking-wider">Fuel Only</span>
+</div>
+<button aria-label="Dismiss sheet" class="w-touch-min h-touch-min flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors -mr-space-xs">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Centered Giant Amount Focal Display -->
+<div class="flex flex-col items-center justify-center my-space-xs py-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Fuel Voucher Value</span>
+<div class="flex items-baseline justify-center">
+<span class="font-display-currency text-display-currency text-on-surface font-extrabold tracking-tight">R</span><input class="font-display-currency text-display-currency text-on-surface font-extrabold tracking-tight bg-transparent focus:outline-none text-left" id="amount-input" inputmode="decimal" placeholder="0.00" size="5" style="width:4.5ch" type="text"/>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1 font-medium mt-0.5">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+            Forecourt ring-fenced credit
+          </span>
+</div>
+<!-- 4 Quick-Pick Chips Tray -->
+<div class="grid grid-cols-4 gap-gutter mb-space-md">
+<button class="h-11 rounded-xl bg-surface-container flex items-center justify-center font-label-lg text-label-lg text-on-surface active:scale-95 transition-transform" data-amount="50">
+            R50
+          </button>
+<button class="h-11 rounded-xl bg-surface-container flex items-center justify-center font-label-lg text-label-lg text-on-surface active:scale-95 transition-transform" data-amount="100">
+            R100
+          </button>
+<button class="h-11 rounded-xl bg-surface-container flex items-center justify-center font-label-lg text-label-lg text-on-surface active:scale-95 transition-transform" data-amount="200">
+            R200
+          </button>
+<!-- Selected Chip with Brand Yellow Glow & Accent -->
+<button class="h-11 rounded-xl bg-primary-container text-on-primary-fixed shadow-sm flex items-center justify-center font-label-lg text-label-lg font-bold ring-0 active:scale-95 transition-transform" data-amount="500">
+            R500
+          </button>
+</div>
+<!-- Form Stack -->
+<div class="space-y-space-md">
+<!-- Recipient Phone Field -->
+<div class="space-y-space-xxs">
+<label class="font-label-md text-label-md text-on-surface block">Recipient phone number</label>
+<div class="w-full h-14 bg-surface-container-low rounded-xl px-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">call</span>
+<input class="font-body-lg text-body-lg text-on-surface font-semibold tracking-wide bg-transparent focus:outline-none w-full min-w-0" id="recipient-input" inputmode="tel" placeholder="082 987 6543" type="tel"/>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">contacts</span>
+</button>
+</div>
+</div>
+<!-- Short Message Input -->
+<div class="space-y-space-xxs">
+<label class="font-label-md text-label-md text-on-surface block">Personal note</label>
+<div class="w-full h-14 bg-surface-container-low rounded-xl px-space-md flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chat</span>
+<input class="font-body-md text-body-md text-on-surface bg-transparent focus:outline-none w-full min-w-0" id="message-input" maxlength="40" placeholder="For your trip home" type="text"/>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Letters and numbers only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">18/40</span>
+</div>
+</div>
+</div>
+<!-- Sticky Execution Action Zone -->
+<div class="mt-space-lg space-y-space-xs">
+<button class="w-full h-14 bg-primary-container hover:bg-primary-fixed-dim text-on-primary-fixed font-label-lg text-label-lg font-bold rounded-2xl flex items-center justify-center gap-space-xs shadow-md active:scale-[0.99] transition-all" onclick="switchState('waiting')" id="send-btn">
+<span>Send fuel credit</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Forecourt Guarantee Pill Lockup -->
+<div class="flex items-center justify-center gap-1.5 py-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-body-sm text-body-sm font-medium tracking-tight text-tertiary">
+              Locked to fuel — can't be spent on anything else
+            </span>
+</div>
+</div>
+</div>
+<!-- State 2: Waiting for PIN Authorization State -->
+<div class="hidden flex-col items-center text-center px-margin-screen pt-space-sm pb-space-xl" id="state-waiting">
+<!-- Close / Cancel Sheet Option -->
+<div class="w-full flex justify-end">
+<button aria-label="Cancel authorization" class="w-touch-min h-touch-min flex items-center justify-center text-on-surface-variant hover:text-on-surface" onclick="switchState('draft')">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Animated Progress Aura Ring -->
+<div class="relative flex items-center justify-center my-space-xs">
+<!-- Outer Pulsing Glow -->
+<div class="absolute w-28 h-28 rounded-full bg-primary-container/20 animate-ping"></div>
+<!-- Circular SVG Progress Ring -->
+<svg class="w-24 h-24 transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary-container" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="264" stroke-dashoffset="66" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Centered Phone Icon -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[28px] text-on-primary-fixed animate-bounce">stay_current_portrait</span>
+</div>
+</div>
+</div>
+<!-- Headline & Instructions -->
+<h3 class="font-headline-md text-headline-md text-on-surface mt-space-sm">Confirm on your phone</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px] mt-space-xxs">
+          We've sent a MoMo PIN request to <span class="font-semibold text-on-surface" id="waiting-msisdn">your phone</span>
+</p>
+<!-- Transaction Summary Mini-Card -->
+<div class="w-full bg-surface-container-low rounded-2xl p-space-md my-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">local_gas_station</span>
+</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">Fuel Voucher</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" id="waiting-subtitle">Locked to fuel</div>
+</div>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold" data-waiting-amount="">R0.00</div>
+</div>
+<!-- Countdown Status Pill Badge -->
+<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Waiting… <span class="text-tertiary font-bold" data-countdown="">5:00</span></span>
+</div>
+<!-- Security Hint & Dismiss Action -->
+<div class="w-full mt-space-lg space-y-space-xs">
+<button class="w-full h-12 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" onclick="switchState('draft')">
+            Cancel request
+          </button>
+<div class="flex items-center justify-center gap-1 text-on-surface-variant text-[12px] pt-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Check your device screen for the USSD authorization prompt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function switchState(target) {
+      const draftEl = document.getElementById('state-draft');
+      const waitingEl = document.getElementById('state-waiting');
+      const tabDraft = document.getElementById('tab-draft');
+      const tabWaiting = document.getElementById('tab-waiting');
+
+      if (target === 'waiting') {
+        draftEl.classList.add('hidden');
+        waitingEl.classList.remove('hidden');
+        waitingEl.classList.add('flex');
+        
+        tabWaiting.classList.add('bg-primary-container', 'text-on-primary-fixed');
+        tabWaiting.classList.remove('text-inverse-on-surface');
+        tabDraft.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+        tabDraft.classList.add('text-inverse-on-surface');
+      } else {
+        waitingEl.classList.add('hidden');
+        waitingEl.classList.remove('flex');
+        draftEl.classList.remove('hidden');
+
+        tabDraft.classList.add('bg-primary-container', 'text-on-primary-fixed');
+        tabDraft.classList.remove('text-inverse-on-surface');
+        tabWaiting.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+        tabWaiting.classList.add('text-inverse-on-surface');
+      }
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-4px_16px_rgba(0,0,0,0.06)]" data-active-classes="text-on-surface font-label-md"><div class="h-16 max-w-[540px] mx-auto px-margin-screen flex items-center justify-around"><a aria-current="page" class="group flex flex-col items-center justify-center w-touch-min h-touch-min transition-colors text-on-surface font-label-md" data-path="home" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors group-[.active]:bg-primary-container"><span class="material-symbols-outlined text-[22px] group-[.active]:text-on-primary-fixed">local_gas_station</span></div><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="group flex flex-col items-center justify-center w-touch-min h-touch-min text-on-surface-variant transition-colors" data-path="my-qr" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors group-[.active]:bg-primary-container"><span class="material-symbols-outlined text-[22px] group-[.active]:text-on-primary-fixed">qr_code_scanner</span></div><span class="font-label-sm text-label-sm mt-0.5">My QR</span></a><a class="group flex flex-col items-center justify-center w-touch-min h-touch-min text-on-surface-variant transition-colors" data-path="activity" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors group-[.active]:bg-primary-container"><span class="material-symbols-outlined text-[22px] group-[.active]:text-on-primary-fixed">receipt_long</span></div><span class="font-label-sm text-label-sm mt-0.5">Activity</span></a></div></nav><script src="/app.js"></script><script src="/screens/send.js"></script></body></html>

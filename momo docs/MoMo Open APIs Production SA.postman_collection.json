@@ -1,0 +1,4119 @@
+{
+  "info": {
+    "_postman_id": "eb66025d-6129-421c-8be2-35230f295126",
+    "name": "MoMo Open APIs Production SA",
+    "description": "# Getting Started\n\n## Steps on creating your first API Request\n\n1. Fork the Collection\n2. Create Subscription Keys\n3. Create API User and API Key\n4. Get Access Token\n5. Make Your fisrt MoMo API Call\n    \n\n## Step 1: Fork the collection using Run In Postman\n\n[<img src=\"https://run.pstmn.io/button.svg\" alt=\"Run In Postman\">](https://app.getpostman.com/run-collection/28452721-0df6ecfa-f9a4-41ed-8e1e-7581097d1c4e?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D28452721-0df6ecfa-f9a4-41ed-8e1e-7581097d1c4e%26entityType%3Dcollection%26workspaceId%3D66fe3943-b010-4047-ad82-618785225cc8)\n\n## Step 2: Create Subscription Keys\n\n1. Sign up [https://momodeveloper.mtn.com](https://momodeveloper.mtn.com)\n2. Navigate to the products page [Product-descriptions](https://momodeveloper.mtn.com/Product-descriptions).\n3. Select drop down on product that suits the business case and subscribe.\n4. After completion, you can locate the Subscription Keys in [your profile](https://momodeveloper.mtn.com/profile). Access additional information through the link below on creating subscription keys  \n    [How to create subscription keys on MoMoDeveloper | MoMo Dev Community (mtn.com)](https://momodevelopercommunity.mtn.com/how-to-59/how-to-create-subscription-keys-on-momodeveloper-148)\n5. Navigate to the Variables and update as mapped below\n    \n\n| **Subscription name** | **Key Type** | **Variable** |\n| --- | --- | --- |\n| Disbursements | Primary | `Disbursement_Subscription-Key` |\n| Collections | Primary | `Collection_Subscription-Key` |\n\n#### **NOTE: Use the Primary Key**\n\n## Step 3: Generate API user and API Key\n\n1. Fork the SandBox Provisioning Collection using run in Postman  \n    [<img src=\"https://run.pstmn.io/button.svg\" alt=\"Run in Postman\">](https://app.getpostman.com/run-collection/28452721-83d6c7e7-0135-4b37-94fe-2cbef87b7859?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D28452721-83d6c7e7-0135-4b37-94fe-2cbef87b7859%26entityType%3Dcollection%26workspaceId%3D66fe3943-b010-4047-ad82-618785225cc8)\n2. Run the _**SandBox Provisioning Collection**_ , copy the `api user` and `api key` displayed via the console and test results.\n3. Navigate to the Variables of the _**MoMo Open APIs Collection**_ and modify api_user and api_key respectively\n    \n\n## Step 4: Get Access Token\n\nAn access token is automatically generated using a default `api_user` and `api_key`. MoMo recommends using your own api_user and api_key from **Step 3** by entering the values under the **Variables** tab. A pre-request script will generate and manage expiry of the `access_token` automatically.\n\n> **Recommended to generate a new Access Token only after expiry of the Old one and****not a new token for every request** \n  \n\n## Step 5: Make Your first MoMo API Call\n\n1. In your workspace, navigate to your fork of the MoMo Open APIs collection.\n2. Select **Get Paid** > **Request Payment**\n3. Select the **Send** button to request a payment. On a successful call, the API returns a 202 Accepted response code\n4. .Customer will receive a PIN to approve the debit from their MoMo Wallet.\n5. Check configured Callback URl for status of the Request.\n6. Request Status can be generated under Select **Get Paid** > **Payment Status**\n7. Select the **Send** button to request a payment. On a successful call, the API returns a 200 OK Accepted response code, with Status of the request in the response body\n    \n\n#### **Test MSISDN**\n\nChange the value for the Collection Variable MSISDN to produce the responses below.\n\nTest Results with the different responses will be expected for go live submissions\n\n| **Number** | **Response** |\n| --- | --- |\n| 46733123450 | Failed |\n| 46733123451 | Rejected |\n| 46733123452 | Timeout |\n| 56733123453 | Success |\n| 46733123454 | Pending |\n\nX-Refrence-Ids are auto generated UUID version Strings and these are interpretended as request_ids. They are saved in the request Ids variables.\n\n## Golive With the Test Results\n\nIt is anticipated that you will provide the Test Results derived from the MoMo Open APIs collection. The Results must demonstrate your understanding of the API Flow and Syntax, and the testing of various sample responsesfor the APIs you plan to use.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5591535",
+    "_collection_link": "https://go.postman.co/collection/5591535-eb66025d-6129-421c-8be2-35230f295126?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authorization",
+      "item": [
+        {
+          "name": "Generate access_token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var responseData = pm.response.json();",
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response has the required fields - access_token, token_type, and expires_in\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData).to.have.property('access_token');",
+                  "    pm.expect(responseData).to.have.property('token_type');",
+                  "    pm.expect(responseData).to.have.property('expires_in');",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Access token is a non-empty string\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData.access_token).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Access token should not be empty\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Token type is a valid type (e.g., 'bearer')\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.token_type).to.exist;",
+                  "    pm.expect(responseData.token_type).to.be.a('string');",
+                  "    ",
+                  "});",
+                  "",
+                  "pm.test(\"Expires in is a non-negative integer\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.expires_in).to.be.a('number').and.to.be.at.least(0);",
+                  "});",
+                  " pm.environment.set('Access_Token',(responseData.access_token) ),function(){var expiryDate = new Date();",
+                  "    expiryDate.setSeconds(expiryDate.getSeconds() + responseData.expires_in);",
+                  "    //console.log('Saving the access_token_expiry', expiryDate.getTime());",
+                  "    pm.environment.set('Access_Token_Expiry', expiryDate.getTime());};",
+                  "    ",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{api_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "{{api_user}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              },
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/collection/token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "token",
+                ""
+              ]
+            },
+            "description": "This request generates an access token for authenticating subsequent API calls.\n\n**Purpose:**\nObtain a new access token from the authentication endpoint.\n\n**Required Headers:**\n- `Ocp-Apim-Subscription-Key`: Set to `{{Collection_Subscription-Key}}` (environment or collection variable).\n\n**Required Variables:**\n- `base_url`: The base URL of the API.\n- `Collection_Subscription-Key`: Your subscription key for API access.\n\n**Expected Response Fields:**\n- `access_token` (string): The generated access token.\n- `token_type` (string): The type of token (e.g., 'bearer').\n- `expires_in` (integer): Token validity duration in seconds.\n\nUse the returned `access_token` for authenticating further requests by including it in the appropriate header or authorization field."
+          },
+          "response": [
+            {
+              "name": "Generate access_token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/collection/token/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "token",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json;charset=utf-8"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "1; mode=block"
+                },
+                {
+                  "key": "Request-Context",
+                  "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 23 Apr 2026 11:50:59 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "636"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJSMjU2In0.eyJjbGllbnRJZCI6IjRhMzBhYjk2LTU2YjUtNDkyZi1iMzBkLTEwMGE5ZjQ4OGVmNyIsImV4cGlyZXMiOiIyMDI2LTA0LTIzVDE1OjUxOjAwLjA3NDEzMzY4NiIsInNlc3Npb25JZCI6IjY5NTIxOTc2LWUwOWEtNDBiNy1iYmNiLWYyMzRjODhmYjQ0YyJ9.dO0dcIUiO9464MiY0NBHXX9OQyF9og2ZHLh4LaA1Wb9WhQDXRpmaRQFfobg-E1EjQvpil0PtZ48GZaOr0JG5GwOj4CjLOGs8HhpLBnLyxf7XF6Mo-JDkSnie2RelUJ92-le0u7A8nvTTLy0XYMgLbwhhxGSqtV7B42R-KzjAcEAChzfm3LnRwP1FYbOgC_bT-pP_K3FlbTd8-6aJNjc825WEr3yfLrdb-GT3CrKj_0KLsHR8hB40HxtCdmiAxHuLv_HRViEGnWJYPsrF2GT17WowgiB08S-tRbZ-3oRSIeJol59Xp86gM_6r11u2nMnE3TZPfXawx-kyeYE1jlt-9w\",\n    \"token_type\": \"access_token\",\n    \"expires_in\": 3600\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get Paid",
+      "item": [
+        {
+          "name": "Request to Pay",
+          "item": [
+            {
+              "name": "Request To Pay",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "var ReferenceId = pm.environment.replaceIn(\"{{$guid}}\");\r",
+                      "pm.environment.set('Request_ID_Debit', ReferenceId);\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var request = JSON.parse(pm.request.body.raw);\r",
+                      "pm.test(\"X-Target-Environment header is set to 'sandbox' or for production set 'mtn(country)' \"+pm.request.headers.get('X-Target-Environment')+\"\", function () {\r",
+                      "    var targetEnvironment = pm.request.headers.get('X-Target-Environment');\r",
+                      "    pm.expect(targetEnvironment).to.satisfy(value => value === 'sandbox' || pm.expect(/^mtn[a-z]+/.test.targetEnvironment))\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"X-Reference-Id header is UUID string formated\", function (){\r",
+                      "const xreferenceid =   pm.request.headers.get('X-Reference-Id');\r",
+                      "xreferenceid.match('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Request body has the required fields and not empty\", function () {\r",
+                      "    pm.expect(request.externalId).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.amount).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.currency).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payer.partyIdType).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payerMessage).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payeeNote).to.exist.and.to.not.be.empty;    \r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Payer partyIdType and partyId are not empty\", function () {\r",
+                      "  pm.expect(request.payer.partyIdType).to.exist.and.to.not.be.empty;  \r",
+                      "  pm.expect(request.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Payer partyIdType is MSISDN or ALIAS\", function () {\r",
+                      "  pm.expect(request.payer.partyIdType).to.satisfy(value => value === 'MSISDN' || value === 'ALIAS');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"PayeeNote and payerMessage have no special characters\",\r",
+                      " function () {\r",
+                      "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payeeNote)).to.be.true &\r",
+                      "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payerMessage)).to.be.true;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency is EUR, for prodcution use country currency\", function () {\r",
+                      "  pm.expect(request.currency).to.satisfy(value => value === 'EUR'||value === 'UGX');\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "{{Request_ID_Debit}}",
+                    "description": "UUID V4 string to identify the request (Unique for each request)"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}",
+                    "description": "Environment (sandbox or production syntax == mtn+country) "
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "Specify the nature of the data in the body of a request"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}",
+                    "description": "Product primary subscription key, from momodeveloper.mtn.com"
+                  },
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}",
+                    "description": "endpoint url  to receive transaction  status for (Failed or Successful) POST and PUT"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": \"5\",\r\n  \"currency\": \"{{Currency}}\",\r\n  \"externalId\": \"00004335\",\r\n  \"payer\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n   \r\n  },\r\n  \"payerMessage\": \"MoMo Market Payment\",\r\n  \"payeeNote\": \"MoMo Market Payment\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/requesttopay",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "requesttopay"
+                  ]
+                },
+                "description": "<img src=\"https://content.pstmn.io/34b23374-2a4e-44c8-9635-8028720b94a4/aW1hZ2UucG5n\" width=\"2208\" height=\"1091\">\n\n## Headers Descriptions\n\n**X-Reference-Id** This is UUID Version 4 Format String, This has to be Unique for Every Transaction, its used to search the Transcation and get Status.\n\n**X-Target-Environment** The identifier on the API specifying which country is the request meant for where the transaction shall be processed in production, sandbox is for testing\n\n**Content-Type** The Content-Type header field is used to specify the nature of the data in the body of an entity. MoMo Open APIs support application/json.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to this API. Found in your [Profile](https://momodeveloper.mtn.com/developer)\n\n**X-Callback-Url**\n\n## Body Content Description\n\n**Amount** - Amount to be debited from the MoMo Subscriber - Fees will be attched to the final amount presneted to the MoMo Subscriber\n\n**Currency** - Currency that is associated with the payment amount. Specify the three-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code\n\n**ExternalId** - External ID can a string that is used for reconcileiation between Partner Platform and MoMo Platform\n\n**PartyIdType** currently the supported Types are MSISDN and ALIAS\n\n**PartyId** Value of the\n\n**PayerMessage** Notification sent to the MoMo Subscriber Debited\n\n**PayeeNote** - Notification sent to the Merchant MSISDN"
+              },
+              "response": []
+            },
+            {
+              "name": "Status Request To Pay ",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "setTimeout(function(){}, pm.environment.get('WaitTime'));\r",
+                      "//"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Response has the required fields\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    \r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.financialTransactionId).to.exist;\r",
+                      "    pm.expect(responseData.externalId).to.exist;\r",
+                      "    pm.expect(responseData.amount).to.exist;\r",
+                      "    pm.expect(responseData.currency).to.exist;\r",
+                      "    pm.expect(responseData.payer).to.exist;\r",
+                      "    pm.expect(responseData.payerMessage).to.exist;\r",
+                      "    pm.expect(responseData.payeeNote).to.exist;\r",
+                      "    pm.expect(responseData.status).to.exist; \r",
+                      "   \r",
+                      "});\r",
+                      "pm.test(\"Payer partyIdType and partyId are not empty\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    \r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.payer.partyIdType).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(responseData.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                      "});\r",
+                      "pm.test(\"PayeeNote is a non-empty string\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    \r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.payeeNote).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"X-Target-Environment header is set to either 'production' or 'mtnuganda'\", function () {\r",
+                      "    const targetEnvironment = pm.request.headers.get('X-Target-Environment');\r",
+                      "    pm.expect(targetEnvironment).to.satisfy(value => value === 'mtn+momocountry' || value === 'mtnuganda');\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/requesttopay/:Request_ID_Debit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "requesttopay",
+                    ":Request_ID_Debit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_Debit",
+                      "value": "{{Request_ID_Debit}}",
+                      "description": "Request Id of the debit request Posted"
+                    }
+                  ]
+                },
+                "description": "The request URL contains the Varible {{Request_ID_Debit}} X-Reference_Id of the Debit Transaction of Intrest.\n\n## Headers Descriptions\n\n**X-Target-Environment** The identifier on the API specifying which country is the request meant for where the transaction shall be processed in production, sandbox is for testing\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to this API. Found in your [Profile](https://momodeveloper.mtn.com/developer)"
+              },
+              "response": [
+                {
+                  "name": "SUCCESSFUL",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Collection_Subscription-Key}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/collection/v1_0/requesttopay/:Request_ID_Debit",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "collection",
+                        "v1_0",
+                        "requesttopay",
+                        ":Request_ID_Debit"
+                      ],
+                      "variable": [
+                        {
+                          "key": "Request_ID_Debit",
+                          "value": "{{Request_ID_Debit}}",
+                          "description": "Request Id of the debit request Posted"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "247"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json;charset=utf-8"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 02 Apr 2026 07:38:49 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"financialTransactionId\": \"39655132238\",\n    \"externalId\": \"00004335\",\n    \"amount\": \"500\",\n    \"currency\": \"UGX\",\n    \"payer\": {\n        \"partyIdType\": \"MSISDN\",\n        \"partyId\": \"256772121413\"\n    },\n    \"payerMessage\": \"MoMo Market Payment\",\n    \"payeeNote\": \"MoMo Market Payment\",\n    \"status\": \"SUCCESSFUL\"\n}"
+                }
+              ]
+            }
+          ],
+          "description": "This Folder holds an API operation that initiates a debit request from a customer (Payer). The payer is prompted to approve the debit.  \nThe status of the requesttopay will remain as PENDING until the transaction receives authorization or rejection from the payer, or if the system times it out after 5 minutes.  \nA callback through the callbackURL is provided with the transaction Status - Failed Or Success. If the Callback failed, utilize the Get Status API via Folder - Debit Status.\n\n<img src=\"https://content.pstmn.io/36587548-1c07-4470-8f51-0a11b66978eb/djdpbWVwd3AucG5n\">"
+        },
+        {
+          "name": "Payment",
+          "item": [
+            {
+              "name": "Create Payment",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "var ReferenceId = pm.environment.replaceIn(\"{{$guid}}\");\r",
+                      "pm.environment.set('Request_ID_Payment', ReferenceId);\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var request = JSON.parse(pm.request.body.raw);\r",
+                      "pm.test(\"X-Target-Environment header is set to 'sandbox' or for production set 'mtn'+'country'\", function () {\r",
+                      "    const targetEnvironment = pm.request.headers.get('X-Target-Environment');\r",
+                      "    pm.expect(targetEnvironment).to.satisfy(value => value === 'mtn'+'country)' || value === 'sandbox');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"X-Reference-Id header is UUID string formated\", function (){\r",
+                      "const xreferenceid =   pm.request.headers.get('X-Reference-Id');\r",
+                      "xreferenceid.match('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Request body has the required fields and not empty\", function () {\r",
+                      "    pm.expect(request.externalId).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.amount).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.currency).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payer.partyIdType).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payerMessage).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payeeNote).to.exist.and.to.not.be.empty;    \r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Payer partyIdType and partyId are not empty\", function () {\r",
+                      "  pm.expect(request.payer.partyIdType).to.exist.and.to.not.be.empty;  \r",
+                      "  pm.expect(request.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Payer partyIdType is MSISDN or ALIAS\", function () {\r",
+                      "  pm.expect(request.payer.partyIdType).to.satisfy(value => value === 'MSISDN' || value === 'ALIAS');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"PayeeNote and payerMessage have no special characters\",\r",
+                      " function () {\r",
+                      "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payeeNote)).to.be.true &\r",
+                      "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payerMessage)).to.be.true;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency is EUR, for prodcution use country currency\", function () {\r",
+                      "  pm.expect(request.currency).to.satisfy(value => value === 'EUR');\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "content-type": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}",
+                    "description": "endpoint url  to receive transaction  status for (Failed or Successful) POST and PUT"
+                  },
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "{{Request_ID_Payment}}",
+                    "description": "UUID V4 string to identify the request (Unique for each request)"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}",
+                    "description": "Environment (sandbox or production syntax == mtn+country)"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "Specify the nature of the data in the body of a request"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}",
+                    "description": "Product primary subscription key, from momodeveloper.mtn.com"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"externalTransactionId\": \"457373\",\r\n  \"money\": {\r\n    \"amount\": \"2000\",\r\n    \"currency\": \"{{Currency}}\"\r\n  },\r\n  \"customerReference\": \"561551442\",\r\n  \"serviceProviderUserName\": \"WaterProvider\",\r\n  \"couponId\": \"203\",\r\n  \"productId\": \"Monthly Payments\",\r\n  \"productOfferingId\": \"788\",\r\n  \"receiverMessage\": \"Thank You \",\r\n  \"senderNote\": \"Thank You\",\r\n  \"maxNumberOfRetries\": \"2\",\r\n  \"includeSenderCharges\": \"1\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/collection/v2_0/payment",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v2_0",
+                    "payment"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Payment Status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {\r",
+                      "  pm.expect(pm.response.code).to.equal(200);\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Response body has the required fields - referenceId, status, and reason\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    \r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.referenceId).to.exist;\r",
+                      "    pm.expect(responseData.status).to.exist;\r",
+                      "    pm.expect(responseData.reason).to.exist;\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"ReferenceId is a non-empty string\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    \r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.referenceId).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Status is in a valid format\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  \r",
+                      "  pm.expect(responseData).to.be.an('object');\r",
+                      "  pm.expect(responseData.status).to.be.a('string', \"Status should be a string\");\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Reason is a non-empty string\", function () {\r",
+                      "  const responseData = pm.response.json();\r",
+                      "  \r",
+                      "  pm.expect(responseData).to.be.an('object');\r",
+                      "  pm.expect(responseData.reason).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Reason should not be empty\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/collection/v2_0/payment/:Request_ID_Payment",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v2_0",
+                    "payment",
+                    ":Request_ID_Payment"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_Payment",
+                      "value": "{{Request_ID_Payment}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "Payment API, enables a Business to streamline utility payments and initiate services like airtime and bundle activation through MoMo."
+        },
+        {
+          "name": "Refund",
+          "item": [
+            {
+              "name": "Refund",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "var ReferenceId = pm.variables.replaceIn(\"{{$guid}}\");\r",
+                      "pm.environment.set('Request_ID_Refund', ReferenceId);\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var request = JSON.parse(pm.request.body.raw);\r",
+                      "pm.test(\"X-Target-Environment header is set to 'sandbox' or for production set 'mtn'+'country'\", function () {\r",
+                      "    const targetEnvironment = pm.request.headers.get('X-Target-Environment');\r",
+                      "    pm.expect(targetEnvironment).to.satisfy(value => value === 'mtn'+'country)' || value === 'sandbox');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"X-Reference-Id header is UUID string formated\", function (){\r",
+                      "const xreferenceid =   pm.request.headers.get('X-Reference-Id');\r",
+                      "xreferenceid.match('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Request body has the required fields and not empty\", function () {\r",
+                      "    pm.expect(request.externalId).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.amount).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.currency).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payerMessage).to.exist.and.to.not.be.empty;\r",
+                      "    pm.expect(request.payeeNote).to.exist.and.to.not.be.empty;  \r",
+                      "    pm.expect(request.referenceIdToRefund).to.exist.and.to.not.be.empty;   \r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"referenceIdToRefund in the body is equal to X-Reference-Id of the  Debit and UUID Valid\", function (){\r",
+                      "pm.expect(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(request.referenceIdToRefund)).to.be.true &\r",
+                      "pm.expect(request.referenceIdToRefund).to.satisfy(value => value === pm.environment.get('Request_ID_Debit'));\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"PayeeNote and payerMessage have no special characters\",\r",
+                      " function () {\r",
+                      "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payeeNote)).to.be.true &\r",
+                      "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payerMessage)).to.be.true;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency is EUR, for prodcution use country currency\", function () {\r",
+                      "  pm.expect(request.currency).to.satisfy(value => value === 'EUR');\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}",
+                    "description": "endpoint url  to receive transaction  status for (Failed or Successful) POST and PUT"
+                  },
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "{{Request_ID_Refund}}",
+                    "description": "UUID V4 string to identify the request (Unique for each request)"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}",
+                    "description": "Environment (sandbox or production syntax == mtn+country) "
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "Specify the nature of the data in the body of a request"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}",
+                    "description": "Product primary subscription key, from momodeveloper.mtn.com"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": \"2000\",\r\n  \"currency\": \"{{Currency}}\",\r\n  \"externalId\": \"Refund_uibi\",\r\n  \"payerMessage\": \"Refund for MoMo Market Payment\",\r\n  \"payeeNote\": \"Refund for MoMo Market Payment\",\r\n  \"referenceIdToRefund\": \"{{Request_ID_Debit}}\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/refund",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "refund"
+                  ]
+                },
+                "description": "## Headers Descriptions\n\n**X-Reference-Id** The Value pertains to the UUID Version 4 Format String, which must be distinctive for each transaction and in this request it will be labeled as Request_ID_Refund. It's employed to singularly identify a transaction and used to retrieve the status.\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the request is to be processed for production, during testing **sandbox** is used.\n\n**Content-Type** The Content-Type header field is used to specify the nature of the data in the body of an entity. MoMo Open APIs support application/json.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer) **(Refund utilizes the Disbursment Subscription Key because its a Disburse/ Transer)**\n\n**X-Callback-Url** Responses are sent via the Specified URL, Which must be Secure. HTTPS\n\n## Body Content Description\n\n**Amount** - Amount to be refunded, can be full partial but not exceeding the initail debited amount\n\n**Currency** - The Currency Initals Should be of the Country or Region specified in the Headers, Value of the X-Target-Enviroment. Sandbox uses EUR in test.\n\n**ExternalId** - External ID can a string that is used for reconcileiation between Partner Platform and MoMo Platform\n\n**PayerMessage** SMS Notification To the Payer, This can be reason for refund **(Cupped 160 characters)**\n\n**PayeeNote** - SMS Notification To the Payee, This can be reason for refund **( Cupped at 160 characters)**\n\n**referenceIdToRefund -** The Debit Request to be refunded is spacificed here. The Value is the Request_ID_Debit (X-Refernce-ID Request To Pay Header) of the request.\n\n**One Refund Per Debited Transaction**"
+              },
+              "response": []
+            },
+            {
+              "name": "Refund Status",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "pm.test(\"Response status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response time is less than 400ms\", function () {\r",
+                      "    pm.expect(pm.response.responseTime).to.be.below(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response has the required fields\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "\r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.financialTransactionId).to.exist;\r",
+                      "    pm.expect(responseData.externalId).to.exist;\r",
+                      "    pm.expect(responseData.amount).to.exist;\r",
+                      "    pm.expect(responseData.currency).to.exist;\r",
+                      "    pm.expect(responseData.payee).to.exist;\r",
+                      "    pm.expect(responseData.payerMessage).to.exist;\r",
+                      "    pm.expect(responseData.payeeNote).to.exist;\r",
+                      "    pm.expect(responseData.status).to.exist;\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Payee object has the required fields\", function () {\r",
+                      "    const responseData = pm.response.json();\r",
+                      "    \r",
+                      "    pm.expect(responseData).to.be.an('object');\r",
+                      "    pm.expect(responseData.payee).to.be.an('object');\r",
+                      "    pm.expect(responseData.payee.partyIdType).to.exist.and.to.be.a('string');\r",
+                      "    pm.expect(responseData.payee.partyId).to.exist.and.to.be.a('string');\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"X-Target-Environment header is present and has a valid value\", function () {\r",
+                      "    pm.expect(pm.request.headers.get(\"X-Target-Environment\")).to.exist;\r",
+                      "    pm.expect(pm.request.headers.get(\"X-Target-Environment\")).to.match(/^(sandbox|production(mtn+country))$/);\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Ocp-Apim-Subscription-Key header is present and has a non-empty value\", function () {\r",
+                      "    pm.expect(pm.request.headers.get(\"Ocp-Apim-Subscription-Key\")).to.exist.and.to.not.be.empty;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}",
+                    "description": "Environment (sandbox or production syntax == mtn+country) "
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}",
+                    "description": "Product primary subscription key, from momodeveloper.mtn.com"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/refund/:Request_ID_Refund",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "refund",
+                    ":Request_ID_Refund"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_Refund",
+                      "value": "{{Request_ID_Refund}}"
+                    }
+                  ]
+                },
+                "description": "To check Status of the refund, The Get Status Requet uses the value for {{Request_ID_refund }}, this is also mapped as the X-Reference-Id in the Refund Request\n\n## Headers Descriptions\n\n**X-Target-Environment** The identifier on the API specifying which country is the request meant for where the transaction shall be processed in production, sandbox is for testing\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to this API. Found in your [Profile](https://momodeveloper.mtn.com/developer) **(Refund utilizes the Disbursment Subscription Key because its a Disburse/ Transer)**"
+              },
+              "response": []
+            }
+          ],
+          "description": "MoMo Open API allows for the reversal of debit transactions through the refund API. This offers the possibility of a full or partial refund, but it ought not to exceed the initial debited sum. For example, if a client had 5000 debited from their account, the merchant  can issue a reimbursement that doesn't go beyond 5000. Each transaction permits one refund, triggered by the merchant. "
+        },
+        {
+          "name": "Notify",
+          "item": [
+            {
+              "name": " Notification",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "pm.test(\"X-Target-Environment header is set to 'sandbox' or for production set 'mtn'+'country'\", function () {\r",
+                      "    const targetEnvironment = pm.request.headers.get('X-Target-Environment');\r",
+                      "    pm.expect(targetEnvironment).to.satisfy(value => value === 'mtn'+'country)' || value === 'sandbox');\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Ocp-Apim-Subscription-Key is equal to Collection_Subscription Key\", \r",
+                      "function () {\r",
+                      "    const subscriptionkey = pm.request.headers.get('Ocp-Apim-Subscription-Key');\r",
+                      "   pm.expect(subscriptionkey).to.satisfy(value => value === pm.environment.get('Collection_Subscription-Key'));   \r",
+                      "} \r",
+                      ");\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Request body has notificationMessage\", function () {\r",
+                      "    pm.expect(request.notificationMessage).to.exist.and.to.not.be.empty;   \r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}",
+                    "description": "Environment (sandbox or production syntax == mtn+country) "
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}",
+                    "description": "Product primary subscription key, from momodeveloper.mtn.com"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"notificationMessage\": \"Product has been Successfull sent to your Home, Thank You fro Purchasing from MoMo\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/requesttopay/{{Request_ID_Debit}}/deliverynotification",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "requesttopay",
+                    "{{Request_ID_Debit}}",
+                    "deliverynotification"
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the request is to be processed for production, during testing **sandbox** is used.\n\n**Content-Type** The Content-Type header field is used to specify the nature of the data in the body of an entity. MoMo Open APIs support application/json.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)"
+              },
+              "response": []
+            }
+          ],
+          "description": "<img src=\"https://content.pstmn.io/36045c27-4856-445c-b7fc-c840d880d8b5/Tm90aWZ5LnN2Zw==\" alt=\"\">\n\nThe MoMo Notification API allows businesses to dispatch personalized text messages to MoMo users, both individuals and companies, as part of the Get Paid transaction/RequestToPay feature. Be aware that the content of these notifications must not exceed 160 characters. It's a prerequisite that the Request to Pay transaction is completed successfully."
+        },
+        {
+          "name": "Account Balance",
+          "item": [
+            {
+              "name": "Get Account Balance",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "",
+                      "pm.test(\"X-Target-Environment header is set to 'sandbox' or for production set 'mtn'+'country'\", function () {",
+                      "    const targetEnvironment = pm.request.headers.get('X-Target-Environment');",
+                      "    pm.expect(targetEnvironment).to.satisfy(value => value === 'mtn'+'uganda)');",
+                      "});",
+                      "",
+                      "pm.test(\"Ocp-Apim-Subscription-Key is  Collection_Subscription Key or Disbursement_Subscription Key\", ",
+                      "function () {",
+                      "    const subscriptionkey = pm.request.headers.get('Ocp-Apim-Subscription-Key');",
+                      "   pm.expect(subscriptionkey).to.satisfy(value => value === pm.environment.get('Collection_Subscription-Key')||value === pm.environment.get('Disbursement_Subscription-key') );   ",
+                      "});",
+                      "",
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response has the required fields - availableBalance and currency\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData.availableBalance).to.exist;",
+                      "    pm.expect(responseData.currency).to.exist;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Content-Type is application/json\", function () {",
+                      "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Authorization header is present and contains a Bearer Token\", function () {",
+                      "    pm.expect(pm.request.headers.get(\"Authorization\")).to.exist;",
+                      "    pm.expect(pm.request.headers.get(\"Authorization\")).to.include(\"Bearer\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"X-Target-Environment header is set to ''\", function () {",
+                      "    pm.expect(pm.request.headers.get('X-Target-Environment')).to.equal(pm.environment.get('Target_Environment'));",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/account/balance",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "account",
+                    "balance"
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the årequest is to be processed for production, during testing **sandbox** is used.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)"
+              },
+              "response": []
+            }
+          ],
+          "description": "MoMo API for Account Balance to check your personal account standings. Remember, this balance isn't for the client, but specifically for the Merchant Account - the Account Owner"
+        }
+      ],
+      "description": "<img src=\"https://content.pstmn.io/ccf25505-dc14-465e-a201-05fbb9ada18c/R0VUUEFJRC5zdmc=\">\n\n## Get Paid APIs\n\nMoMo get paid APIs enable businesses to collect payments from consumers and businesses in different ways.  \nPartners initiate instant payment within any digital platform (website, mobile application) through MoMo channels.  \nFolder also includes a set of capabilities that enhance value and offer an excellent customer experience. These include: Refund, Notification, Account Balance.\n\n<img src=\"https://content.pstmn.io/b10709e7-6d10-46f5-ae4c-2f698398ae58/MTcyQTAwNzMucG5n\">"
+    },
+    {
+      "name": "Pay",
+      "item": [
+        {
+          "name": "Transfer",
+          "item": [
+            {
+              "name": "Transfer",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "var ReferenceId = pm.variables.replaceIn(\"{{$guid}}\");\r",
+                      "pm.collectionVariables.set('Request_ID_Transfer', ReferenceId);\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}"
+                  },
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "860df202-ae96-4000-ab4f-8257cb3d666f"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": \"11\",\r\n  \"currency\": \"ZMW\",\r\n  \"externalId\": \"890695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"260761425525\",\r\n    \"partyAccountType\":\"Merchant\"\r\n  },\r\n  \"payerMessage\": \"Payment Transfer\",\r\n  \"payeeNote\": \"Payment Transfer\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/transfer/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "transfer",
+                    ""
+                  ]
+                },
+                "description": "## Headers Descriptions\n\n**X-Reference-Id** The Value pertains to the UUID Version 4 Format String, which must be distinctive for each transaction and in this request it will be labeled as Request_ID_Transfer. It's employed to singularly identify a transaction and used to retrieve the status.\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the request is to be processed for production, during testing **sandbox** is used.\n\n**Content-Type** The Content-Type header field is used to specify the nature of the data in the body of an entity. MoMo Open APIs support application/json.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer) - Value - Disbursment Primary Key\n\n**X-Callback-Url** Responses are sent via the Specified URL, Which must be Secure. HTTPS\n\n## Body Content Description\n\n**Amount** - Amount to be Transfered to the MoMo Subscriber -\n\n**Currency** - this differs depending on the country (Speceified via the Header X-Target-Environment ). Sandbox uses EUR\n\n**ExternalId** - External ID can a string that is used for reconcileiation between Partner Platform and MoMo Platform\n\n**PartyIdType** currently the supported Types are MSISDN and ALIAS\n\n**PartyId** Value of the MSISDN Number Or Merchant ID\n\n**PayerMessage** Notification sent to the Sender\n\n**PayeeNote** - Notification sent to the receiver"
+              },
+              "response": [
+                {
+                  "name": "202 Accepted Business To Business",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "X-Reference-Id",
+                        "value": "{{Request_ID_Transfer}}"
+                      },
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": \"5900\",\r\n  \"currency\": \"EUR\",\r\n  \"externalId\": \"890695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"ALIAS\",\r\n    \"partyId\": \"678997678\"\r\n  },\r\n  \"payerMessage\": \"Salary Payment April 2023\",\r\n  \"payeeNote\": \"Salary Payment April 2023\"\r\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/transfer",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Accepted",
+                  "code": 202,
+                  "_postman_previewlanguage": "plain",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 20:47:10 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "202 Accepted Business To Customer",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "X-Reference-Id",
+                        "value": "{{Request_ID_Transfer}}"
+                      },
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": \"5900\",\r\n  \"currency\": \"EUR\",\r\n  \"externalId\": \"890695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"Salary Payment April 2023\",\r\n  \"payeeNote\": \"Salary Payment April 2023\"\r\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/transfer",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Accepted",
+                  "code": 202,
+                  "_postman_previewlanguage": "plain",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 20:57:03 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "400  special characters Used in Body",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "X-Reference-Id",
+                        "value": "{{Request_ID_Transfer}}"
+                      },
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": \"5900\",\r\n  \"currency\": \"EUR\",\r\n  \"externalId\": \"890@695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"Salary Payment@April 2023\",\r\n  \"payeeNote\": \"Salary Payment@April 2023\"\r\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/transfer",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "plain",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 20:58:14 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "500 Currency Not Supported",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "X-Reference-Id",
+                        "value": "{{Request_ID_Transfer}}"
+                      },
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": \"5900\",\r\n  \"currency\": \"USD\",\r\n  \"externalId\": \"890695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"Salary Payment April 2023\",\r\n  \"payeeNote\": \"Salary Payment April 2023\"\r\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/transfer",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "63"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json;charset=utf-8"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 20:59:11 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Currency not supported.\",\n    \"code\": \"INVALID_CURRENCY\"\n}"
+                },
+                {
+                  "name": "401 Invalid Subscription Key",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "X-Reference-Id",
+                        "value": "{{Request_ID_Transfer}}"
+                      },
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Collection_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": \"5900\",\r\n  \"currency\": \"EUR\",\r\n  \"externalId\": \"890695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"Salary Payment April 2023\",\r\n  \"payeeNote\": \"Salary Payment April 2023\"\r\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/transfer",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "status": "Access Denied",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "143"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "WWW-Authenticate",
+                      "value": "AzureApiManagementKey realm=\"https://sandbox.momodeveloper.mtn.com/disbursement\",name=\"Ocp-Apim-Subscription-Key\",type=\"header\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 21:00:34 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"statusCode\": 401,\n    \"message\": \"Access denied due to invalid subscription key. Make sure to provide a valid key for an active subscription.\"\n}"
+                },
+                {
+                  "name": "404 Invalid BaseURL",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "X-Reference-Id",
+                        "value": "{{Request_ID_Transfer}}"
+                      },
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"amount\": \"5900\",\r\n  \"currency\": \"EUR\",\r\n  \"externalId\": \"890695\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"Salary Payment April 2023\",\r\n  \"payeeNote\": \"Salary Payment April 2023\"\r\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/transfer/",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer",
+                        ""
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "plain",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 23:14:05 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            }
+          ],
+          "description": "Make MoMo Transfer from Your Bussiness to Other Bussiness, Customers, Employees in the context of salary, bet winnings, Service Payments.\n\nThe MoMo Transfer API acommendants one MSISDN/ALIAS per request, and not bult.\n\nBussiness to Bussiness Payments by using their Merchart ID Example Below partyIdType\": \"ALIAS\",  \n\"partyId\": \"678997678\" --Value is the Merchant ID\n\n``` json\n{\n  \"amount\": \"5900\",\n  \"currency\": \"EUR\",\n  \"externalId\": \"890695\",\n  \"payee\": {\n    \"partyIdType\": \"ALIAS\",\n    \"partyId\": \"678997678\"\n  },\n  \"payerMessage\": \"Salary Payment April 2023\",\n  \"payeeNote\": \"Salary Payment April 2023\"\n}\n\n ```\n\nBussiness to Customer/Employee Payments by using their Merchart ID Example Below partyIdType\": \"MSISDN\",  \n\"partyId\": \"2567524561\" --Value is the Customer MSISDN with country code\n\n``` json\n{\n  \"amount\": \"5900\",\n  \"currency\": \"EUR\",\n  \"externalId\": \"890695\",\n  \"payee\": {\n    \"partyIdType\": \"MSISDN\",\n    \"partyId\": \"2567524561\"\n  },\n  \"payerMessage\": \"Salary Payment April 2023\",\n  \"payeeNote\": \"Salary Payment April 2023\"\n}\n\n ```"
+        },
+        {
+          "name": "Transfer Status",
+          "item": [
+            {
+              "name": "Transfer Status ",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required fields\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.amount).to.exist;",
+                      "  pm.expect(responseData.currency).to.exist;",
+                      "  pm.expect(responseData.financialTransactionId).to.exist;",
+                      "  pm.expect(responseData.externalId).to.exist;",
+                      "  pm.expect(responseData.payee).to.exist;",
+                      "  pm.expect(responseData.payerMessage).to.exist;",
+                      "  pm.expect(responseData.payeeNote).to.exist;",
+                      "  pm.expect(responseData.status).to.exist;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Amount is in a valid format\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.amount).to.be.a('string').and.to.match(/^\\d+(\\.\\d{1,2})?$/);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Currency is in a valid format\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData.currency).to.match(/[A-Z]{3}/, \"Currency should be in valid format\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Payee object contains partyIdType and partyId\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.payee).to.be.an('object');",
+                      "    pm.expect(responseData.payee.partyIdType).to.exist;",
+                      "    pm.expect(responseData.payee.partyId).to.exist;",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://sandbox.momodeveloper.mtn.com/disbursement/v1_0/transfer/:Request_ID_Transfer",
+                  "protocol": "https",
+                  "host": [
+                    "sandbox",
+                    "momodeveloper",
+                    "mtn",
+                    "com"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "transfer",
+                    ":Request_ID_Transfer"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_Transfer",
+                      "value": "{{Request_ID_Transfer}}"
+                    }
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the årequest is to be processed for production, during testing **sandbox** is used.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)"
+              },
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://sandbox.momodeveloper.mtn.com/disbursement/v1_0/transfer/{{Request_ID_Transfer}}",
+                      "protocol": "https",
+                      "host": [
+                        "sandbox",
+                        "momodeveloper",
+                        "mtn",
+                        "com"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer",
+                        "{{Request_ID_Transfer}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "254"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json;charset=utf-8"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 23:16:27 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"amount\": \"5900\",\n    \"currency\": \"EUR\",\n    \"financialTransactionId\": \"17879525\",\n    \"externalId\": \"890695\",\n    \"payee\": {\n        \"partyIdType\": \"MSISDN\",\n        \"partyId\": \"{{MSISDN}}\"\n    },\n    \"payerMessage\": \"Salary Payment April 2023\",\n    \"payeeNote\": \"Salary Payment April 2023\",\n    \"status\": \"SUCCESSFUL\"\n}"
+                },
+                {
+                  "name": "404 Invalid Request_ID_Transfer",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://sandbox.momodeveloper.mtn.com/disbursement/v1_0/transfer/549d8235-16bc-467d-b9d4-d6f8ed414433",
+                      "protocol": "https",
+                      "host": [
+                        "sandbox",
+                        "momodeveloper",
+                        "mtn",
+                        "com"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer",
+                        "549d8235-16bc-467d-b9d4-d6f8ed414433"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "75"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json;charset=utf-8"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 23:18:23 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Requested resource was not found.\",\n    \"code\": \"RESOURCE_NOT_FOUND\"\n}"
+                },
+                {
+                  "name": "401 Invalid Subscription Key",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Collection_Subscription-Key}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://sandbox.momodeveloper.mtn.com/disbursement/v1_0/transfer/{{Request_ID_Transfer}}",
+                      "protocol": "https",
+                      "host": [
+                        "sandbox",
+                        "momodeveloper",
+                        "mtn",
+                        "com"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "transfer",
+                        "{{Request_ID_Transfer}}"
+                      ]
+                    }
+                  },
+                  "status": "Access Denied",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "143"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "WWW-Authenticate",
+                      "value": "AzureApiManagementKey realm=\"https://sandbox.momodeveloper.mtn.com/disbursement\",name=\"Ocp-Apim-Subscription-Key\",type=\"header\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 20 Jul 2023 23:19:30 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"statusCode\": 401,\n    \"message\": \"Access denied due to invalid subscription key. Make sure to provide a valid key for an active subscription.\"\n}"
+                }
+              ]
+            }
+          ],
+          "description": "Transfers are instant different from Debit which need to be approved by the Customer.\n\nTo validate the status of the transfer, utilize the Get Status API. Best practice is to enable callback which are configured setting up the account."
+        },
+        {
+          "name": "Account Balance",
+          "item": [
+            {
+              "name": "Get Account Balance",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/account/balance",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "account",
+                    "balance"
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the årequest is to be processed for production, during testing **sandbox** is used.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)"
+              },
+              "response": []
+            }
+          ],
+          "description": "This is Balance of your account, the merchant account. Utilize this API to monitor your account balances and perform reconciliations."
+        }
+      ],
+      "description": "<img src=\"https://content.pstmn.io/72e99f0b-deec-48fe-a12f-bcd804ea83fc/UEFZLnN2Zw==\">\n\nMoMo PAY APIs enable businesses to disburse payments to other consumers or businesses  \nThis can be used in the context of salary payment, benefits disbursements and any other pay out. It can also be used to pay other business (suppliers)\n\nPAY APIs utilize the Disbursment Subscription Keys found\n\n<img src=\"https://content.pstmn.io/0278b4e1-b896-429b-bc5a-a3533d62b4ba/X09BQjkxMDkucG5n\">"
+    },
+    {
+      "name": "Account Validation",
+      "item": [
+        {
+          "name": "Account Status",
+          "item": [
+            {
+              "name": "Account Check",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required field 'result'\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.have.property('result');",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Content-Type header is application/json\", function () {",
+                      "    pm.expect(pm.response.headers.get('Content-Type')).to.equal('application/json');",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Authorization header is present and has a valid Bearer Token\", function () {",
+                      "    pm.expect(pm.request.headers.get(\"Authorization\")).to.exist;",
+                      "    pm.expect(pm.request.headers.get(\"Authorization\")).to.include(\"Bearer\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"X-Target-Environment header is 'sandbox'\", function () {",
+                      "    pm.expect(pm.response.headers.get(\"X-Target-Environment\")).to.equal(\"sandbox\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/accountholder/msisdn/:MSISDN/active",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "accountholder",
+                    "msisdn",
+                    ":MSISDN",
+                    "active"
+                  ],
+                  "variable": [
+                    {
+                      "key": "MSISDN",
+                      "value": "{{MSISDN}}"
+                    }
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the årequest is to be processed for production, during testing **sandbox** is used.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)"
+              },
+              "response": []
+            }
+          ],
+          "description": "Using the MSISDN of the Customer, the API will return True if the Number is active on MoMo or False if the MSISDN is not active on MoMo"
+        },
+        {
+          "name": "Get Basic Info",
+          "item": [
+            {
+              "name": "Basic Userinfo",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response Content-Type is application/json\", function () {",
+                      "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response time is less than 200ms\", function () {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Validate the presence of required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData.sub).to.exist;",
+                      "    pm.expect(responseData.name).to.exist;",
+                      "    pm.expect(responseData.given_name).to.exist;",
+                      "    pm.expect(responseData.family_name).to.exist;",
+                      "    pm.expect(responseData.birthdate).to.exist;",
+                      "    pm.expect(responseData.locale).to.exist;",
+                      "    pm.expect(responseData.gender).to.exist;",
+                      "    pm.expect(responseData.updated_at).to.exist;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Birthdate is in a valid date format\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.birthdate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Validate the authentication using Bearer Token for Authorization\", function () {",
+                      "    pm.expect(pm.response).to.have.header(\"Authorization\");",
+                      "    pm.expect(pm.response.headers.get(\"Authorization\")).to.include(\"Bearer\");",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/accountholder/MSISDN/:MSISDN/basicuserinfo",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "accountholder",
+                    "MSISDN",
+                    ":MSISDN",
+                    "basicuserinfo"
+                  ],
+                  "variable": [
+                    {
+                      "key": "MSISDN",
+                      "value": "{{MSISDN}}"
+                    }
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the årequest is to be processed for production, during testing **sandbox** is used.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)\n\nName Validation Check is done against the MSISDN with the Country code"
+              },
+              "response": []
+            },
+            {
+              "name": "Basic Userinfo Alias",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response Content-Type is application/json\", function () {",
+                      "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response time is less than 200ms\", function () {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Validate the presence of required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData.sub).to.exist;",
+                      "    pm.expect(responseData.name).to.exist;",
+                      "    pm.expect(responseData.given_name).to.exist;",
+                      "    pm.expect(responseData.family_name).to.exist;",
+                      "    pm.expect(responseData.birthdate).to.exist;",
+                      "    pm.expect(responseData.locale).to.exist;",
+                      "    pm.expect(responseData.gender).to.exist;",
+                      "    pm.expect(responseData.updated_at).to.exist;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Birthdate is in a valid date format\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.birthdate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Validate the authentication using Bearer Token for Authorization\", function () {",
+                      "    pm.expect(pm.response).to.have.header(\"Authorization\");",
+                      "    pm.expect(pm.response.headers.get(\"Authorization\")).to.include(\"Bearer\");",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/accountholder/msisdn/:MSISDN/basicuserinfo",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "accountholder",
+                    "msisdn",
+                    ":MSISDN",
+                    "basicuserinfo"
+                  ],
+                  "variable": [
+                    {
+                      "key": "MSISDN",
+                      "value": "{{MSISDN}}"
+                    }
+                  ]
+                },
+                "description": "## Headers Description\n\n**Authorization** The request is authenticated using a Bearer Token, which is the Access_token. This token is automatically generated in the pre-request script of the collection.\n\n**X-Target-Environment** The identifier on the API Request specifying which country the årequest is to be processed for production, during testing **sandbox** is used.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to the APIM. Found in your [Profile](https://momodeveloper.mtn.com/developer)\n\nName Validation Check is done against the MSISDN with the Country code"
+              },
+              "response": []
+            }
+          ],
+          "description": "<img src=\"https://content.pstmn.io/4a57b98d-c6a8-4931-84db-de06d89f3825/SWRlbnRpZnkuc3Zn\" alt=\"\">\n\nBasic Info API, will only return first name and Last name of the customer Msisdn, Good practice to confirm the names before Transfering or Debit an account."
+        },
+        {
+          "name": "Detiled  KYC-With Consent",
+          "item": [
+            {
+              "name": "bc-authorize",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var bodyValue = JSON.parse(responseBody);\r",
+                      "var req_id = bodyValue.auth_req_id;\r",
+                      "pm.collectionVariables.set('Consent_Req_Id',req_id)",
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData).to.have.property('auth_req_id');",
+                      "    pm.expect(responseData).to.have.property('expires_in');",
+                      "    pm.expect(responseData).to.have.property('interval');",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Auth_req_id is a non-empty string\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.auth_req_id).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Expires_in and interval are non-negative integers\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.expires_in).to.be.a('number').and.to.be.at.least(0, \"Expires_in should be a non-negative integer\");",
+                      "  pm.expect(responseData.interval).to.be.a('number').and.to.be.at.least(0, \"Interval should be a non-negative integer\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Content-Type is application/json\", function () {",
+                      "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "scope",
+                      "value": "all_info",
+                      "type": "text"
+                    },
+                    {
+                      "key": "login_hint",
+                      "value": "ID:563667/MSISDN",
+                      "type": "text"
+                    },
+                    {
+                      "key": "access_type",
+                      "value": "offline",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/bc-authorize",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "bc-authorize"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "bc-authorize",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "X-Target-Environment",
+                        "value": "{{Target_Environment}}"
+                      },
+                      {
+                        "key": "X-Callback-Url",
+                        "value": "{{CallbackURL}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded"
+                      },
+                      {
+                        "key": "Ocp-Apim-Subscription-Key",
+                        "value": "{{Disbursement_Subscription-Key}}"
+                      }
+                    ],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "scope",
+                          "value": "all_info",
+                          "type": "text"
+                        },
+                        {
+                          "key": "login_hint",
+                          "value": "ID:563667/MSISDN",
+                          "type": "text"
+                        },
+                        {
+                          "key": "access_type",
+                          "value": "offline",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/disbursement/v1_0/bc-authorize",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "disbursement",
+                        "v1_0",
+                        "bc-authorize"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Content-Length",
+                      "value": "0"
+                    },
+                    {
+                      "key": "X-XSS-Protection",
+                      "value": "1; mode=block"
+                    },
+                    {
+                      "key": "Request-Context",
+                      "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 20 May 2026 12:53:58 GMT"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Generate Oauth2 Token",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var body = JSON.parse(responseBody);\r",
+                      "var TokenString = body.access_token;\r",
+                      "pm.collectionVariables.set('Oauth2_Token',TokenString)",
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.expect(pm.response.code).to.equal(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Content-Type is application/json\", function () {",
+                      "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData).to.have.property('access_token');",
+                      "    pm.expect(responseData).to.have.property('token_type');",
+                      "    pm.expect(responseData).to.have.property('expires_in');",
+                      "    pm.expect(responseData).to.have.property('scope');",
+                      "    pm.expect(responseData).to.have.property('refresh_token');",
+                      "    pm.expect(responseData).to.have.property('refresh_token_expires_in');",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Access token is a non-empty string\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.access_token).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Access token should not be empty\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Expires_in and refresh_token_expires_in are non-negative integers\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.expires_in).to.be.a('number').and.to.be.at.least(0);",
+                      "    pm.expect(responseData.refresh_token_expires_in).to.be.a('number').and.to.be.at.least(0);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "{{api_key}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "{{api_user}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "grant_type",
+                      "value": "urn:openid:params:grant-type:ciba",
+                      "type": "text"
+                    },
+                    {
+                      "key": "auth_req_id",
+                      "value": "{{Consent_Req_Id}}",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/disbursement/oauth2/token/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "oauth2",
+                    "token",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get UserInfo",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.expect(pm.response.code).to.equal(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Content-Type is application/json\", function () {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    const requiredFields = [",
+                      "        \"sub\", \"name\", \"given_name\", \"family_name\", \"birthdate\", \"locale\", \"status\",",
+                      "        \"gender\", \"email\", \"email_verified\", \"phone_number\", \"phone_number_verified\",",
+                      "        \"address\", \"updated_at\", \"credit_score\", \"active\", \"country_of_birth\",",
+                      "        \"region_of_birth\", \"city_of_birth\", \"occupation\", \"employer_name\",",
+                      "        \"identification_type\", \"identification_value\"",
+                      "    ];",
+                      "",
+                      "    requiredFields.forEach(field => {",
+                      "        pm.expect(responseData).to.have.property(field);",
+                      "    });",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Email is in a valid format\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.email).to.be.a('string').and.to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Phone number is in a valid format\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.phone_number).to.match(/^\\+[1-9]\\d{1,14}$/);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Oauth2_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/disbursement/oauth2/v1_0/userinfo",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "oauth2",
+                    "v1_0",
+                    "userinfo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "description": "<img src=\"https://content.pstmn.io/8eaa7faa-3372-4581-93dd-f06eff9b35e9/R2V0Y29uc2VudC5zdmc=\">\n\nKYC With Consent APIs, Used to obtain Consent from the Customer to access their KYC information, like National ID, Date of Birth,"
+        }
+      ],
+      "description": "<img src=\"https://content.pstmn.io/7d599d81-9db5-4a40-ba92-9c08e7238d65/bWFuYWdlLnN2Zw==\">\n\nTo avoid Debiting Or Transferring invalid / Wrong MoMo Accounts, good practice to validate them and confirm ownership. Get Names and KYC and Account Status (Active- True, Unactive-False)"
+    },
+    {
+      "name": "Distribute",
+      "item": [
+        {
+          "name": "Cash IN",
+          "item": [
+            {
+              "name": "Deposit Request",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "var ReferenceId = pm.environment.replaceIn(\"{{$guid}}\");\r",
+                      "pm.environment.set('Request_ID_CashIn', ReferenceId);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}"
+                  },
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "{{Request_ID_CashIn}}"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": \"500\",\r\n  \"currency\": \"{{Currency}}\",\r\n  \"externalId\": \"004504\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"MoMo CASH IN Thank You\",\r\n  \"payeeNote\": \"MoMo CASH IN Thank You\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/deposit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "deposit"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deposit Request Status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData.externalId).to.exist;",
+                      "    pm.expect(responseData.amount).to.exist;",
+                      "    pm.expect(responseData.currency).to.exist;",
+                      "    pm.expect(responseData.payee).to.exist;",
+                      "    pm.expect(responseData.payerMessage).to.exist;",
+                      "    pm.expect(responseData.payeeNote).to.exist;",
+                      "    pm.expect(responseData.status).to.exist;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Payee object should not be empty\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.payee).to.not.be.empty;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Amount is a non-negative number\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "",
+                      "    pm.expect(responseData.amount).to.be.a('number');",
+                      "    pm.expect(responseData.amount).to.be.at.least(0, \"Amount should be a non-negative number\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Currency is in a valid format\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.currency).to.be.a('string').and.to.have.lengthOf(3, \"Currency should be a 3-letter code\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Disbursement_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/disbursement/v1_0/deposit/:Request_ID_CashIn",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "disbursement",
+                    "v1_0",
+                    "deposit",
+                    ":Request_ID_CashIn"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_CashIn",
+                      "value": "{{Request_ID_CashIn}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cash OUT",
+          "item": [
+            {
+              "name": "Request To Withdraw",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "var ReferenceId = pm.variables.replaceIn(\"{{$guid}}\");\r",
+                      "pm.environment.set('Request_ID_CashOut', ReferenceId);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}"
+                  },
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "{{Request_ID_CashOut}}"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"amount\": \"{{amount}}\",\r\n\"currency\": \"{{Currency}}\",\r\n\"externalId\": \"45757757\",\r\n\"payer\": {\r\n\"partyIdType\": \"MSISDN\",\r\n\"partyId\": \"{{MSISDN}}\"\r\n},\r\n\"payerMessage\": \"MoMo Cash Out Thank You\",\r\n\"payeeNote\": \"MoMo Cash Out Thank You \"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/requesttowithdraw",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "requesttowithdraw"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Request To Withdraw Status",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response status code is 200\", function () {",
+                      "    pm.expect(pm.response.code).to.equal(200);",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Response has the required fields\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData).to.be.an('object');",
+                      "    pm.expect(responseData).to.include.all.keys(",
+                      "        'financialTransactionId', ",
+                      "        'externalId', ",
+                      "        'amount', ",
+                      "        'currency', ",
+                      "        'payer', ",
+                      "        'payerMessage', ",
+                      "        'payeeNote', ",
+                      "        'status'",
+                      "    );",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"Payer's partyIdType and partyId are not empty\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.payer.partyIdType).to.exist.and.to.not.be.empty;",
+                      "  pm.expect(responseData.payer.partyId).to.exist.and.to.not.be.empty;",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"PayerMessage is a non-empty string\", function () {",
+                      "    const responseData = pm.response.json();",
+                      "    ",
+                      "    pm.expect(responseData.payerMessage).to.be.a('string').and.to.have.lengthOf.at.least(1, \"PayerMessage should not be empty\");",
+                      "});",
+                      "",
+                      "",
+                      "pm.test(\"PayeeNote is a non-empty string\", function () {",
+                      "  const responseData = pm.response.json();",
+                      "  ",
+                      "  pm.expect(responseData).to.be.an('object');",
+                      "  pm.expect(responseData.payeeNote).to.be.a('string').and.to.have.lengthOf.at.least(1, \"PayeeNote should not be empty\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/collection/v1_0/requesttowithdraw/:Request_ID_CashOut",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v1_0",
+                    "requesttowithdraw",
+                    ":Request_ID_CashOut"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_CashOut",
+                      "value": "{{Request_ID_CashOut}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "<img src=\"https://content.pstmn.io/32ae4eaf-88f3-4ed8-ad7b-fa4ba851c490/RGlzdHJpYnV0ZS5zdmc=\" alt=\"\">\n\nMoMo Open APIs enable business to distribute MTN and MoMo service and facilitate Cash In, Cash out and Airtime sale and get commission from MTN and MoMo\n\nFolder contains Cash In APIs and Cash Out"
+    },
+    {
+      "name": "Invoice",
+      "item": [
+        {
+          "name": "Create Invoice",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var ReferenceId = pm.environment.replaceIn(\"{{$guid}}\");\r",
+                  "pm.environment.set('Request_ID_Invoice', ReferenceId);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Describes the headers in the response",
+                  "pm.test(\"Response status code is 202\", function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is less than 500ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "",
+                  "pm.test(\"Response headers contain content-type and content-length\", function () {",
+                  "    pm.expect(pm.response.headers).to.include.keys('content-type', 'content-length');",
+                  "});",
+                  "",
+                  "// Save the status code in a global variable",
+                  "var statusCode = pm.response.code;",
+                  "pm.globals.set(\"statusCode\", statusCode);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Callback-Url",
+                "value": "{{CallbackURL}}"
+              },
+              {
+                "key": "X-Reference-Id",
+                "value": "{{Request_ID_Invoice}}"
+              },
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              },
+              {
+                "key": "X-Callback-Url",
+                "value": "{{CallbackURL}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"externalId\": \"{{Request_ID_Invoice}}\",\r\n    \"amount\": \"500\",\r\n    \"currency\": \"{{Currency}}\",\r\n    \"validityDuration\": \"86400\",\r\n    \"intendedPayer\": {\r\n        \"partyIdType\": \"MSISDN\",\r\n        \"partyId\": \"{{MSISDN}}\"\r\n    },\r\n    \"payee\": {\r\n        \"partyIdType\": \"MSISDN\",\r\n        \"partyId\": \"{{MSISDN}}\"\r\n    },\r\n    \"description\": \"Payment for MoMo Shoes\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}collection/v2_0/invoice",
+              "host": [
+                "{{base_url}}collection"
+              ],
+              "path": [
+                "v2_0",
+                "invoice"
+              ]
+            },
+            "description": "This endpoint allows you to create a new invoice by sending an HTTP POST request to [https://sandbox.momodeveloper.mtn.com/collection/v2_0/invoice](https://sandbox.momodeveloper.mtn.com/collection/v2_0/invoice). The request should include a JSON payload in the raw request body type, containing the following parameters:\n\n- externalId (string): The external identifier for the invoice.\n- amount (string): The amount of the invoice.\n- currency (string): The currency in which the invoice amount is specified.\n- validityDuration (string): The duration for which the invoice is valid.\n- intendedPayer (object): An object containing the party ID type and party ID of the intended payer.\n    - partyIdType (\"MSSIDN/ALIAS\"): The type of party ID for the intended payer.\n    - partyId (MSISDN ID): The party ID of the intended payer.\n- payee (object): An object containing the party ID type and party ID of the payee.\n    - partyIdType (MSSIDN): The type of party ID for the payee.\n    - partyId (string): The party ID of the payee.\n\nThe customer will receive an SMS with the Invoice ID.\n\n<img src=\"https://content.pstmn.io/df8b2e21-38bf-4d15-bf4f-f9b37e70ddbe/U2NyZWVuc2hvdF8yMDI0MDMwNF8xNDExNDlfTWVzc2FnZXMuanBn\">\n\nThe Payments can be made via MoMo USSD or MoMo APP\n\n<video src=\"https://www.youtube.com/embed/ZCgy7cLR5RE\" alt=\"Paying  an Invoice with MoMo Uganda USSD\" width=\"560\" height=\"364\"></video>\n\n### Example\n\n``` json\n{\n  \"externalId\": \"12345\",\n  \"amount\": \"100.00\",\n  \"currency\": \"USD\",\n  \"validityDuration\": \"30 days\",\n  \"intendedPayer\": {\n    \"partyIdType\": \"MSSIDN\",\n    \"partyId\": \"56784939\"\n  },\n  \"payee\": {\n\n ```\n\n### Response\n\nThe response for this request may include information about the created invoice, such as the invoice ID, status, or any error messages. However, based on the provided examples, the response is null."
+          },
+          "response": []
+        },
+        {
+          "name": "Invoice Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "  pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Response has the required fields\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData).to.be.an('object');",
+                  "  pm.expect(responseData).to.have.property('referenceId');",
+                  "  pm.expect(responseData).to.have.property('externalId');",
+                  "  pm.expect(responseData).to.have.property('amount');",
+                  "  pm.expect(responseData).to.have.property('currency');",
+                  "  pm.expect(responseData).to.have.property('status');",
+                  "  pm.expect(responseData).to.have.property('paymentReference');",
+                  "  pm.expect(responseData).to.have.property('invoiceId');",
+                  "  pm.expect(responseData).to.have.property('expiryDateTime');",
+                  "  pm.expect(responseData).to.have.property('intendedPayer');",
+                  "  pm.expect(responseData).to.have.property('description');",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Amount is a non-empty string\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData).to.be.an('object');",
+                  "  pm.expect(responseData.amount).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Amount should not be empty\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"ExpiryDateTime is in a valid date-time format\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData.expiryDateTime).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Intended payer object should be present with expected fields\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.intendedPayer).to.exist.and.to.be.an('object');",
+                  "    pm.expect(responseData.intendedPayer.partyIdType).to.exist.and.to.be.a('string');",
+                  "    pm.expect(responseData.intendedPayer.partyId).to.exist.and.to.be.a('string');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/collection/v2_0/invoice/:Request_ID_Invoice",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "v2_0",
+                "invoice",
+                ":Request_ID_Invoice"
+              ],
+              "variable": [
+                {
+                  "key": "Request_ID_Invoice",
+                  "value": "{{Request_ID_Invoice}}"
+                }
+              ]
+            },
+            "description": "Checks the status of a previously created invoice.\n\nMethod: GET  \nEndpoint: `{{base_url}}/collection/v2_0/invoice/:Request_ID_Invoice`\n\nPath variables:\n\n- `Request_ID_Invoice`: The UUID/reference returned when the invoice was created.\n    \n\nHeaders:\n\n- `X-Target-Environment: {{Target_Environment}}`\n    \n- `Ocp-Apim-Subscription-Key: {{Collection_Subscription-Key}}`\n    \n- `Authorization: Bearer {{Access_Token}}` (typically inherited or added separately)\n    \n\nPurpose:  \nUse this request to retrieve the current processing state and details of an invoice that was submitted earlier.\n\nPrerequisites:\n\n- A valid access token\n    \n- A valid invoice request ID stored in `{{Request_ID_Invoice}}`\n    \n- Correct production environment variables configured\n    \n\nTypical use case:  \nRun this after Create Invoice to confirm whether the invoice is pending, successful, failed, or otherwise updated by the API."
+          },
+          "response": [
+            {
+              "name": "Invoice Status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Collection_Subscription-Key}}"
+                  },
+                  {
+                    "key": "",
+                    "value": "",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/collection/v2_0/invoice/:Request_ID_Invoice",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "collection",
+                    "v2_0",
+                    "invoice",
+                    ":Request_ID_Invoice"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_Invoice",
+                      "value": "{{Request_ID_Invoice}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json;charset=utf-8"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "1; mode=block"
+                },
+                {
+                  "key": "Request-Context",
+                  "value": "appId=cid-v1:e996501c-e721-4ac1-97ff-dc6887b85e8c"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 18 Apr 2026 01:06:34 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "420"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"referenceId\": \"0fa7854d-272c-4fee-a976-08be09841d28\",\n    \"externalId\": \"0fa7854d-272c-4fee-a976-08be09841d28\",\n    \"amount\": \"500\",\n    \"currency\": \"UGX\",\n    \"status\": \"PENDING\",\n    \"paymentReference\": \"4011083\",\n    \"invoiceId\": \"q04gma52hjpfyd1w\",\n    \"expiryDateTime\": \"2026-04-19T04:06:18.64\",\n    \"payeeFirstName\": \"MTN UGANDA\",\n    \"payeeLastName\": \"LIMITED\",\n    \"intendedPayer\": {\n        \"partyIdType\": \"MSISDN\",\n        \"partyId\": \"256785826095\"\n    },\n    \"description\": \"Payment for MoMo Shoes\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Invoice",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var ReferenceId = pm.variables.replaceIn(\"{{$guid}}\");\r",
+                  "pm.environment.set('Delete_ID_Invoice', ReferenceId);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "X-Reference-Id",
+                "value": "{{Delete_ID_Invoice}}"
+              },
+              {
+                "key": "X-Callback-Url",
+                "value": "{{CallbackURL}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"externalId\": \"{{Request_ID_Invoice}}\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}collection/v2_0/invoice/:Request_ID_Invoice",
+              "host": [
+                "{{base_url}}collection"
+              ],
+              "path": [
+                "v2_0",
+                "invoice",
+                ":Request_ID_Invoice"
+              ],
+              "variable": [
+                {
+                  "key": "Request_ID_Invoice",
+                  "value": "{{Request_ID_Invoice}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pre Approval",
+      "item": [
+        {
+          "name": "Request Preapproval",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var ReferenceId = pm.environment.replaceIn(\"{{$guid}}\");\r",
+                  "pm.environment.set('Request_ID_Preapproval', ReferenceId);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Callback-Url",
+                "value": "{{CallbackURL}}"
+              },
+              {
+                "key": "X-Reference-Id",
+                "value": "{{Request_ID_Preapproval}}"
+              },
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"payer\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerCurrency\": \"{{Currency}}\",\r\n  \"payerMessage\": \"HI MoMo API\",\r\n  \"validityTime\": \"300\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/collection/v2_0/preapproval",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "v2_0",
+                "preapproval"
+              ]
+            },
+            "description": "\nThis endpoint makes an HTTP POST request to create a preapproval for a collection. The request should include a payload with the following parameters in the raw request body:\n- payer (object):\n  - partyIdType (string)\n  - partyId (string)\n- payerCurrency (string)\n- payerMessage (string)\n- validityTime (string)\n\n### Response\nThe response for this request can be null.\n\n"
+          },
+          "response": []
+        },
+        {
+          "name": "Get PreApproval Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Content-Type is application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"Payer object is present in the response\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData).to.be.an('object');",
+                  "    pm.expect(responseData.payer).to.exist;",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"PayerCurrency should not be empty\", function () {",
+                  "  const responseData = pm.response.json();",
+                  "  ",
+                  "  pm.expect(responseData.payerCurrency).to.exist.and.to.not.be.empty;",
+                  "});",
+                  "",
+                  "",
+                  "pm.test(\"ExpirationDateTime is in a valid date-time format\", function () {",
+                  "    const responseData = pm.response.json();",
+                  "    ",
+                  "    pm.expect(responseData.expirationDateTime).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/, \"ExpirationDateTime should be in valid date-time format\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/collection/v2_0/preapproval/:Request_ID_Preapproval",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "v2_0",
+                "preapproval",
+                ":Request_ID_Preapproval"
+              ],
+              "variable": [
+                {
+                  "key": "Request_ID_Preapproval",
+                  "value": "{{Request_ID_Preapproval}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Preapprovals",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/collection/v1_0/preapprovals/msisdn/256394516961",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "v1_0",
+                "preapprovals",
+                "msisdn",
+                "256394516961"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'https://ericssondeveloperapi.azure-api.net/collection/v1_0/preapprovals/msisdn/256779999211' --header 'X-Target-Environment: testtarget3' --header 'Ocp-Apim-Subscription-Key: c2678f65203b451e80084c162b0b4e29' --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSMjU2In0.eyJjbGllbnRJZCI6ImY5YTlhZWRkLWQ4NmQtNDg0NC05MDlkLTlkMWY2NDdmMjMwOSIsImV4cGlyZXMiOiIyMDI2LTA0LTIzVDEzOjAxOjMxLjkwMzI2NDAyNCIsInNlc3Npb25JZCI6IjE0MmFlYTFjLWYwZjMtNDdhMC1iYWI1LTdlZmNhNTQzNGMzNiJ9.TlDi2Bfwd0gCBW2Ai9qt1E6_IesMIk1Y8GeL4s0fYKad-lF4sDjXl-faaXpQLxzg0jCe4TI7oGFMSaWdWFdge1ZAQwzP0UqO3Gqu0bbazdDa7tEXkbHa3vR8We0lJUUxIwymlsAm_F3aq7pin-QtkNgt_XZwLAGo42PhwCI40rMrKwnOA6DsbK8_bV8oCJlBwiuMbQIDEcfWB3bYA1qFAFOBbHAhiI679Ptu0yUoqc9-tju12lJ6aJDqRfmreii4XA1o1EvCSLo8G7U4tPRdJEkcQRfyu1LEGyS1GwijfCgcqqRuyAF0Ra1nknCYJ-viXLGxsoIP_j0em9rvwpJrFg'"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel preapproval",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSMjU2In0.eyJjbGllbnRJZCI6ImI5ZWZhZjRkLTE0NDYtNDhlMy04YzEzLWRiYjJjMzcxNzc5YSIsImV4cGlyZXMiOiIyMDI2LTA0LTIyVDE0OjQ2OjI5LjA2Nzc4MzM0Iiwic2Vzc2lvbklkIjoiMmNkZTA3MGMtN2FiOC00NGI5LWEwMTQtM2I0NjBlNzE2MDllIn0.KbflLv7zK80BF4CjvkPnGCcgsCm74qzHDWRh53zehae-PQrZlHNffd_QaB8FAaXJDGe6whea-vl6V2ACNOI7tQgc6799bXcofa6RHVu52-qmFP39xlcDSblOUI0e5fQusneZJSv4i0KkPx3xuuxMzKjmsw82Bw-tRiJSYqVELgQbXoh1sNM4gwXfTzIqfI3yR00as-db3zuWpiIuLLPdESEnk3xtG7GKKN8zEXhST6QsiDfK3QbinsbMggId335gArZiJ9YXmpv2Gd1rSVtcRgqOVf7wSnlgAjZWH6c_5nleHvU4MXRRwA1iranKYkE3DBCr4m0xLbB-RyrflV-InA",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/collection/v1_0/preapproval/229733229",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "v1_0",
+                "preapproval",
+                "229733229"
+              ]
+            },
+            "description": "Generated from cURL: curl --location --request DELETE 'https://ericssondeveloperapi.azure-api.net/collection/v1_0/preapproval/2041221' --header 'X-Target-Environment: testtarget3' --header 'Ocp-Apim-Subscription-Key: c2678f65203b451e80084c162b0b4e29' --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSMjU2In0.eyJjbGllbnRJZCI6ImI5ZWZhZjRkLTE0NDYtNDhlMy04YzEzLWRiYjJjMzcxNzc5YSIsImV4cGlyZXMiOiIyMDI2LTA0LTIyVDE0OjQ2OjI5LjA2Nzc4MzM0Iiwic2Vzc2lvbklkIjoiMmNkZTA3MGMtN2FiOC00NGI5LWEwMTQtM2I0NjBlNzE2MDllIn0.KbflLv7zK80BF4CjvkPnGCcgsCm74qzHDWRh53zehae-PQrZlHNffd_QaB8FAaXJDGe6whea-vl6V2ACNOI7tQgc6799bXcofa6RHVu52-qmFP39xlcDSblOUI0e5fQusneZJSv4i0KkPx3xuuxMzKjmsw82Bw-tRiJSYqVELgQbXoh1sNM4gwXfTzIqfI3yR00as-db3zuWpiIuLLPdESEnk3xtG7GKKN8zEXhST6QsiDfK3QbinsbMggId335gArZiJ9YXmpv2Gd1rSVtcRgqOVf7wSnlgAjZWH6c_5nleHvU4MXRRwA1iranKYkE3DBCr4m0xLbB-RyrflV-InA'"
+          },
+          "response": []
+        }
+      ],
+      "description": "<img src=\"https://content.pstmn.io/fb0b7b1d-64a3-49b7-9983-b817509bff78/R2V0Y29uc2VudC5zdmc=\" alt=\"\">\n\nPre Approval API is used to get consent from the customer to be Debited for a specaified period of time. The Consent is approved by the customer providing the correct PIN. The Consent can be cancled anytime by the customer"
+    },
+    {
+      "name": "Remittance",
+      "item": [
+        {
+          "name": "Transfer",
+          "item": [
+            {
+              "name": "Transfer",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      "var ReferenceId = pm.variables.replaceIn(\"{{$guid}}\");\r",
+                      "pm.collectionVariables.set('Request_ID_Remit_Transfer', ReferenceId);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Callback-Url",
+                    "value": "{{CallbackURL}}"
+                  },
+                  {
+                    "key": "X-Reference-Id",
+                    "value": "{{Request_ID_Remit_Transfer}}"
+                  },
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Remittance_Subscription-Key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"amount\": \"980000\",\r\n  \"currency\": \"EUR\",\r\n  \"externalId\": \"9087699\",\r\n  \"payee\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n  },\r\n  \"payerMessage\": \"remittance amount\",\r\n  \"payeeNote\": \"remittance amount\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/remittance/v1_0/transfer",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "remittance",
+                    "v1_0",
+                    "transfer"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Transfer Status",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{Access_Token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Target-Environment",
+                    "value": "{{Target_Environment}}"
+                  },
+                  {
+                    "key": "Ocp-Apim-Subscription-Key",
+                    "value": "{{Remittance_Subscription-Key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://sandbox.momodeveloper.mtn.com/remittance/v1_0/transfer/:Request_ID_Remit_Transfer",
+                  "protocol": "https",
+                  "host": [
+                    "sandbox",
+                    "momodeveloper",
+                    "mtn",
+                    "com"
+                  ],
+                  "path": [
+                    "remittance",
+                    "v1_0",
+                    "transfer",
+                    ":Request_ID_Remit_Transfer"
+                  ],
+                  "variable": [
+                    {
+                      "key": "Request_ID_Remit_Transfer",
+                      "value": "{{Request_ID_Remit_Transfer}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "The Remittance API empowers businesses by enabling users to transmit or receive funds from overseas straight into their Mobile Money accounts, all in local currency."
+    },
+    {
+      "name": "Aggregator",
+      "item": [
+        {
+          "name": "Aggregator  Request To Pay",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Request To Pay Copy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var ReferenceId = pm.environment.replaceIn(\"{{$guid}}\");\r",
+                  "pm.environment.set('Request_ID_Debit', ReferenceId);\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var request = JSON.parse(pm.request.body.raw);\r",
+                  "pm.test(\"X-Target-Environment header is set to 'sandbox' or for production set 'mtn(country)' \"+pm.request.headers.get('X-Target-Environment')+\"\", function () {\r",
+                  "    var targetEnvironment = pm.request.headers.get('X-Target-Environment');\r",
+                  "    pm.expect(targetEnvironment).to.satisfy(value => value === 'sandbox' || pm.expect(/^mtn[a-z]+/.test.targetEnvironment))\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"X-Reference-Id header is UUID string formated\", function (){\r",
+                  "const xreferenceid =   pm.request.headers.get('X-Reference-Id');\r",
+                  "xreferenceid.match('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Request body has the required fields and not empty\", function () {\r",
+                  "    pm.expect(request.externalId).to.exist.and.to.not.be.empty;\r",
+                  "    pm.expect(request.amount).to.exist.and.to.not.be.empty;\r",
+                  "    pm.expect(request.currency).to.exist.and.to.not.be.empty;\r",
+                  "    pm.expect(request.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                  "    pm.expect(request.payer.partyIdType).to.exist.and.to.not.be.empty;\r",
+                  "    pm.expect(request.payerMessage).to.exist.and.to.not.be.empty;\r",
+                  "    pm.expect(request.payeeNote).to.exist.and.to.not.be.empty;    \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Payer partyIdType and partyId are not empty\", function () {\r",
+                  "  pm.expect(request.payer.partyIdType).to.exist.and.to.not.be.empty;  \r",
+                  "  pm.expect(request.payer.partyId).to.exist.and.to.not.be.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Payer partyIdType is MSISDN or ALIAS\", function () {\r",
+                  "  pm.expect(request.payer.partyIdType).to.satisfy(value => value === 'MSISDN' || value === 'ALIAS');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"PayeeNote and payerMessage have no special characters\",\r",
+                  " function () {\r",
+                  "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payeeNote)).to.be.true &\r",
+                  "pm.expect(/^[ 0-9a-zA-Z\\-_]+$/.test(request.payerMessage)).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Currency is EUR, for prodcution use country currency\", function () {\r",
+                  "  pm.expect(request.currency).to.satisfy(value => value === 'EUR'||value === 'UGX');\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Access_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Reference-Id",
+                "value": "{{Request_ID_Debit}}",
+                "description": "UUID V4 string to identify the request (Unique for each request)"
+              },
+              {
+                "key": "X-Target-Environment",
+                "value": "{{Target_Environment}}",
+                "description": "Environment (sandbox or production syntax == mtn+country) "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "Specify the nature of the data in the body of a request"
+              },
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{Collection_Subscription-Key}}",
+                "description": "Product primary subscription key, from momodeveloper.mtn.com"
+              },
+              {
+                "key": "X-Callback-Url",
+                "value": "{{CallbackURL}}",
+                "description": "endpoint url  to receive transaction  status for (Failed or Successful) POST and PUT"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"amount\": \"500\",\r\n  \"currency\": \"{{Currency}}\",\r\n  \"externalId\": \"00004335\",\r\n  \"payer\": {\r\n    \"partyIdType\": \"MSISDN\",\r\n    \"partyId\": \"{{MSISDN}}\"\r\n   \r\n  },\r\n  \"payerMessage\": \"MoMo Market Payment\",\r\n  \"payeeNote\": \"MoMo Market Payment\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/collection/v1_0/requesttopay",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "collection",
+                "v1_0",
+                "requesttopay"
+              ]
+            },
+            "description": "<img src=\"https://content.pstmn.io/34b23374-2a4e-44c8-9635-8028720b94a4/aW1hZ2UucG5n\" width=\"2208\" height=\"1091\">\n\n## Headers Descriptions\n\n**X-Reference-Id** This is UUID Version 4 Format String, This has to be Unique for Every Transaction, its used to search the Transcation and get Status.\n\n**X-Target-Environment** The identifier on the API specifying which country is the request meant for where the transaction shall be processed in production, sandbox is for testing\n\n**Content-Type** The Content-Type header field is used to specify the nature of the data in the body of an entity. MoMo Open APIs support application/json.\n\n**Ocp-Apim-Subscription-Key** Subscription key which provides access to this API. Found in your [Profile](https://momodeveloper.mtn.com/developer)\n\n**X-Callback-Url**\n\n## Body Content Description\n\n**Amount** - Amount to be debited from the MoMo Subscriber - Fees will be attched to the final amount presneted to the MoMo Subscriber\n\n**Currency** - Currency that is associated with the payment amount. Specify the three-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code\n\n**ExternalId** - External ID can a string that is used for reconcileiation between Partner Platform and MoMo Platform\n\n**PartyIdType** currently the supported Types are MSISDN and ALIAS\n\n**PartyId** Value of the\n\n**PayerMessage** Notification sent to the MoMo Subscriber Debited\n\n**PayeeNote** - Notification sent to the Merchant MSISDN"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "setTimeout(function(){}, 10000);\r",
+          "var needNewToken = true;\r",
+          "if(pm.request.url.path.join('/').includes('/token')) {\r",
+          "    // excude token generation API from reusing the token.\r",
+          "    return;\r",
+          "}\r",
+          "if (!pm.environment.get('Access_Token_Expiry') ||\r",
+          "    !pm.environment.get('Access_Token')) {\r",
+          "    console.log('access_token or its expiry date are missing.');\r",
+          "} else if (pm.environment.get('Access_Token_Expiry') <= (new Date()).getTime()) {\r",
+          "    console.log('access_token is expired, New AccessToken is Generated')\r",
+          "}  else {\r",
+          "    console.log('Reusing previous access_token, valid until ', new Date(pm.environment.get('Access_Token_Expiry')));\r",
+          "    needNewToken = false;\r",
+          "}\r",
+          "if (needNewToken === true) {\r",
+          "    console.log\r",
+          "const postRequest = {    \r",
+          "  url: String(pm.environment.get('base_url')+'/collection/token/'),\r",
+          "  method: 'POST',\r",
+          "  timeout: 0,\r",
+          "  header: {\r",
+          "    \"Content-Type\": \"application/x-www-form-urlencoded\",\r",
+          "    \"Ocp-Apim-Subscription-Key\":pm.environment.get(\"Collection_Subscription-Key\"),\r",
+          "    'authorization': 'Basic ' + require('btoa')(pm.environment.get('api_user') + ':' +\r",
+          "            pm.environment.get('api_key'))\r",
+          "  }\r",
+          "};\r",
+          "pm.sendRequest(postRequest, function (err, res) {\r",
+          "    var responseJson = res.json();\r",
+          "\r",
+          "    console.log(responseJson['access_token']);\r",
+          "    pm.environment.set('Access_Token', responseJson['access_token']);\r",
+          "    var expiryDate = new Date();\r",
+          "    expiryDate.setSeconds(expiryDate.getSeconds() + responseJson.expires_in);\r",
+          "    console.log('Saving the access_token_expiry', expiryDate.getTime());\r",
+          "    pm.environment.set('Access_Token_Expiry', expiryDate.getTime());\r",
+          "});\r",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "var successHttpStatuses = [200, 201, 202, 204];\r",
+          "var statusgone = [410];\r",
+          "var message = pm.response.code;\r",
+          "\r",
+          "if(!isSuccessful()) {\r",
+          "\r",
+          "    console.error(\"Unexpected HTTP Status Code: \", message, pm.response.text());\r",
+          "    message = message + \", \"+pm.response.text() +\" :\"+message_er;\r",
+          "}\r",
+          "\r",
+          "pm.test(\"Response code \"+ message, function () {\r",
+          "    pm.expect(pm.response.code).to.be.oneOf((successHttpStatuses)||(statusgone));\r",
+          "   \r",
+          " });\r",
+          "\r",
+          "function isSuccessful() {\r",
+          "    if(pm.response.code===200){\r",
+          "        message=message+ \" Request Received OK \";\r",
+          "    } else if(pm.response.code===202)\r",
+          "    {message=message+ \" Request Accepted OK \";}\r",
+          "    else if(pm.response.code===410)\r",
+          "    {message=message+ \"Resource Gone\";}\r",
+          "    else{message=message+ \" \";}\r",
+          "    return message;//successHttpStatuses.includes(pm.response.code);\r",
+          "}\r",
+          "\r",
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "Request_ID_Payment",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "key": "Request_ID_Refund",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "key": "Request_ID_Transfer",
+      "value": ""
+    },
+    {
+      "key": "Request_ID_CashIn",
+      "value": ""
+    },
+    {
+      "key": "Request_ID_CashOut",
+      "value": ""
+    },
+    {
+      "key": "Delete_ID_Invoice",
+      "value": ""
+    },
+    {
+      "key": "Consent_Req_Id",
+      "value": ""
+    },
+    {
+      "key": "Request_ID_Preapproval",
+      "value": ""
+    }
+  ]
+}
