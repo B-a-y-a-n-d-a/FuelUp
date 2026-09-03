@@ -34,14 +34,58 @@
     location.href = ROUTES.charge;
   }
 
+  // The page ships mock-up decoration meant to sit over a *static* forecourt
+  // photo: a full-bleed gradient with backdrop-blur, and a blurred panel behind
+  // the reticle. Over a live camera those blur the actual view and make the
+  // code hard to line up, so they come off once the camera is running.
+  function styleVideo() {
+    if (document.getElementById('fuelup-scanner-css')) return;
+    const css = document.createElement('style');
+    css.id = 'fuelup-scanner-css';
+    css.textContent = `
+      #reader { background:#000; }
+      #reader video { width:100% !important; height:100% !important; object-fit:cover !important; display:block; }
+      #reader img, #reader__dashboard, #reader__header_message { display:none !important; }
+      #reader__scan_region { background:transparent !important; }
+    `;
+    document.head.appendChild(css);
+  }
+
+  function clearViewfinderDecoration() {
+    document.querySelectorAll('[class*="backdrop-blur"]').forEach((el) => {
+      if (el.closest('#manual-modal') || el.closest('header')) return; // keep chrome
+      el.className = el.className.replace(/backdrop-blur-\S*/g, '');
+      if (/bg-gradient-to-b/.test(el.className)) el.style.display = 'none';
+    });
+    // The dim panel behind the reticle.
+    document.querySelectorAll('.-inset-6').forEach((el) => (el.style.display = 'none'));
+    // Nothing decorative should intercept a tap.
+    document.querySelectorAll('#reader ~ div, #reader + div').forEach((el) => {
+      el.style.pointerEvents = 'none';
+    });
+  }
+
   async function startCamera() {
     const host = document.getElementById('reader');
     if (!host || !window.Html5Qrcode) return false;
+    styleVideo();
     try {
-      scanner = new window.Html5Qrcode('reader', { verbose: false });
+      scanner = new window.Html5Qrcode('reader', {
+        verbose: false,
+        // Uses the browser's native BarcodeDetector where available (Android
+        // Chrome), which is what makes this feel like the stock camera app
+        // rather than a slow JS decode loop.
+        experimentalFeatures: { useBarCodeDetectorIfSupported: true },
+      });
       await scanner.start(
         { facingMode: 'environment' },
-        { fps: 10, qrbox: { width: 240, height: 240 } },
+        {
+          fps: 15,
+          // No qrbox: scan the WHOLE frame. A fixed 240px box meant the code
+          // only read when perfectly centred, which is the main reason this
+          // felt broken.
+          aspectRatio: 1.777,
+        },
         (text) => {
           const token = parseToken(text);
           if (token) proceed(token);
@@ -49,6 +93,7 @@
         },
         () => {}
       );
+      clearViewfinderDecoration();
       return true;
     } catch {
       toast('Camera unavailable — use Enter code manually');
