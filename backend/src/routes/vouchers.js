@@ -186,6 +186,23 @@ router.get('/received', requireAuth, async (req, res, next) => {
         ORDER BY v.created_at DESC`,
       [req.user.msisdn]
     );
+    // Draw history for the holder's own vouchers, so the activity feed can show
+    // what was spent as well as what was received.
+    const eventRows = await db.query(
+      `SELECT re.voucher_id, re.amount_cents, re.created_at, m.name AS merchant_name
+         FROM redemption_events re
+         JOIN merchants m ON m.id = re.merchant_id
+         JOIN vouchers v ON v.id = re.voucher_id
+        WHERE v.holder_msisdn = $1
+        ORDER BY re.created_at DESC`,
+      [req.user.msisdn]
+    );
+    const eventsByVoucher = new Map();
+    for (const e of eventRows.rows) {
+      if (!eventsByVoucher.has(e.voucher_id)) eventsByVoucher.set(e.voucher_id, []);
+      eventsByVoucher.get(e.voucher_id).push(serializeEvent(e));
+    }
+
     const vouchers = result.rows.map((v) => ({
       voucher_id: v.id,
       amount: centsToRand(v.amount_cents),
@@ -193,6 +210,8 @@ router.get('/received', requireAuth, async (req, res, next) => {
       message: v.message,
       redemption_token: v.redemption_token,
       sender_name: v.sender_name,
+      created_at: v.created_at,
+      events: eventsByVoucher.get(v.id) || [],
     }));
     // Spendable balance is what's left, not the original gift amount. Summed in
     // integer cents and converted once — never by adding the decimal values.

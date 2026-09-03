@@ -25,6 +25,88 @@
       </button>`;
   }
 
+  // One chronological feed of everything that happened to this account: credit
+  // sent, credit received, and every draw at a pump — built from real data on
+  // both endpoints rather than a separate "sent only" list that reads as empty
+  // for anyone who has only ever received.
+  // Time for today's events, date for older ones — a full "03 Sept 09:21" on
+  // every row squeezed the title into an ellipsis.
+  function stamp(at) {
+    if (!at) return '';
+    const d = new Date(at);
+    return d.toDateString() === new Date().toDateString() ? timeOf(at) : dateOf(at);
+  }
+
+  function activityRow(item) {
+    const tone =
+      item.kind === 'spent'
+        ? { bg: 'bg-tertiary', icon: 'local_gas_station', sign: '-' }
+        : item.kind === 'received'
+        ? { bg: 'bg-primary-container', icon: 'south_west', sign: '+' }
+        : { bg: 'bg-secondary-container', icon: 'north_east', sign: '' };
+
+    return `
+      <div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-[0_2px_8px_rgba(20,20,20,0.04)] flex items-center justify-between gap-space-sm">
+        <div class="flex items-center gap-space-sm min-w-0">
+          <div class="w-11 h-11 rounded-full ${tone.bg} flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-surface">${tone.icon}</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">${esc(item.title)}</span>
+            <span class="font-body-sm text-body-sm text-secondary truncate mt-0.5">${esc(item.subtitle)}</span>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="font-headline-sm text-headline-sm text-on-surface font-extrabold tracking-tight">${tone.sign}${money(item.amount)}</span>
+          <div class="font-body-sm text-body-sm text-secondary">${stamp(item.at)}</div>
+        </div>
+      </div>`;
+  }
+
+  function buildActivity(sent, received) {
+    const items = [];
+
+    (sent.vouchers || []).forEach((v) => {
+      items.push({
+        kind: 'sent',
+        title: `Sent to ${v.holder_msisdn}`,
+        subtitle: v.status === 'REDEEMED' ? 'Fully redeemed' : `${money(v.remaining)} still available`,
+        amount: v.amount,
+        at: v.created_at || v.redeemed_at,
+      });
+      (v.events || []).forEach((e) => {
+        items.push({
+          kind: 'spent',
+          title: `Redeemed at ${e.merchant_name}`,
+          subtitle: `From your gift to ${v.holder_msisdn}`,
+          amount: e.amount,
+          at: e.redeemed_at,
+        });
+      });
+    });
+
+    (received.vouchers || []).forEach((v) => {
+      items.push({
+        kind: 'received',
+        title: `Received from ${v.sender_name || 'FuelUp'}`,
+        subtitle: v.message || 'Fuel credit',
+        amount: v.amount,
+        at: v.created_at,
+      });
+      (v.events || []).forEach((e) => {
+        items.push({
+          kind: 'spent',
+          title: `Spent at ${e.merchant_name}`,
+          subtitle: 'Fuel purchase',
+          amount: e.amount,
+          at: e.redeemed_at,
+        });
+      });
+    });
+
+    return items.sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+  }
+
   function sentRow(v) {
     const events = (v.events || [])
       .map(
@@ -71,9 +153,11 @@
     const countEl = document.getElementById('voucher-count');
     const fuelList = document.getElementById('my-fuel-list');
     const sentList = document.getElementById('sent-list');
+    let receivedData = { vouchers: [] };
 
     try {
       const received = await api('/vouchers/received');
+      receivedData = received;
       if (balanceEl) balanceEl.textContent = money(received.total_active);
       if (countEl) countEl.textContent = `${received.vouchers.length} voucher${received.vouchers.length === 1 ? '' : 's'}`;
       if (fuelList) {
@@ -94,11 +178,14 @@
 
     try {
       const sent = await api('/vouchers/sent');
+      const feed = buildActivity(sent, receivedData);
       if (sentList) {
-        sentList.innerHTML = sent.vouchers.length
-          ? sent.vouchers.map(sentRow).join('')
-          : emptyState("You haven't sent any fuel credit yet.");
+        sentList.innerHTML = feed.length
+          ? feed.map(activityRow).join('')
+          : emptyState('Nothing yet. Send or receive fuel credit and it shows up here.');
       }
+      const countLabel = document.getElementById('activity-count');
+      if (countLabel) countLabel.textContent = `${feed.length} event${feed.length === 1 ? '' : 's'}`;
     } catch (err) {
       if (sentList) sentList.innerHTML = emptyState(err.message);
     }

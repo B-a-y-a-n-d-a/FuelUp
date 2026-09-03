@@ -1,0 +1,27 @@
+# Cloud Build only needs what the Dockerfile copies: backend/ and frontend/.
+# Without this file gcloud uploads the whole tree, which also fails outright
+# when OneDrive holds a lock on the decks/docs.
+
+# Secrets — never upload
+.env
+**/.env
+env.yaml
+
+# Build/runtime junk
+node_modules/
+**/node_modules/
+.git/
+.gitignore
+
+# Decks, docs and design exports (OneDrive-locked, and not needed to build)
+*.pptx
+*.docx
+*.pdf
+*.zip
+momo docs/
+prompts/
+postman/
+**/*.bak
+**/screen.png
+**/*.md
+!backend/**/*.md
